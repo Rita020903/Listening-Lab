@@ -1,0 +1,66 @@
+[
+  {
+    "edition": "Harbor 7",
+    "unit": "Unit 2",
+    "title": "At the library",
+    "content": "Mia: Where shall we meet after class?\nLeo: Let’s meet at the library. The art room is closed today.\nMia: Does four o’clock work for you?\nLeo: I have a science club meeting at four. How about half past four?\nMia: Great. I’ll bring the map for our project."
+  },
+  {
+    "edition": "Harbor 7",
+    "unit": "Unit 4",
+    "title": "The wrong platform",
+    "content": "Sam: Our ticket says platform twelve.\nKay: The board says the train now leaves from platform six.\nSam: Is it still leaving at ten past ten?\nKay: Yes. We have seven minutes to get there."
+  },
+  {
+    "edition": "Meadow 7",
+    "unit": "Lesson 3",
+    "title": "At the library",
+    "lines": [
+      {
+        "speaker": "Jo",
+        "text": "Can I borrow this guide to garden birds?"
+      },
+      {
+        "speaker": "Pat",
+        "text": "Of course. Please bring it back by next Friday."
+      },
+      {
+        "speaker": "Jo",
+        "text": "May I take the field map too?"
+      },
+      {
+        "speaker": "Pat",
+        "text": "You can use the map here, but it needs to stay in the library."
+      }
+    ]
+  },
+  {
+    "edition": "Meadow 7",
+    "unit": "Lesson 5",
+    "title": "A day by the river",
+    "lines": [
+      {
+        "speaker": "Guide",
+        "text": "Welcome to the river trail. Please keep your notebook dry. At the first bridge, stop and listen for birds. We will have lunch near the old mill and return by bus."
+      }
+    ]
+  },
+  {
+    "edition": "Orbit 8",
+    "unit": "Module 1",
+    "title": "A change of plans",
+    "content": "Rae: The museum tour has moved to Thursday.\nEli: I thought we had a match that afternoon.\nRae: We do. The tour ends at noon, and the match starts at three.\nEli: That leaves time for lunch. Let’s take the bus together."
+  },
+  {
+    "edition": "Orbit 8",
+    "unit": "Module 2",
+    "title": "The missing notebook",
+    "content": ""
+  },
+  {
+    "edition": "Harbor 7",
+    "unit": "Unit 4",
+    "title": "The wrong platform",
+    "content": "Sam: Our ticket says platform twelve.\nKay: The board says the train now leaves from platform six.\nSam: Is it still leaving at ten past ten?\nKay: Yes. We have seven minutes to get there."
+  }
+]

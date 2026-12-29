@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Listening Lab · 多版本教材听力工作台</title>
+<style>
+:root{
+  --bg:#f6f7fa;--paper:#fff;--ink:#252935;--muted:#626b7a;--line:#e1e5ed;
+  --accent:#3558c8;--soft:#edf1fb;--accent-line:#c6d2f1;--accent-ink:#294698;
+  --warn:#825724;--warn-soft:#f9f4ea;--bad:#9f3940;--bad-soft:#fbf0f1;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+button,input,select,textarea{font:inherit;color:inherit;accent-color:var(--accent)}
+main,header>div{width:min(1120px,92%);margin:auto}
+header{background:var(--paper);border-bottom:1px solid var(--line)}
+header>div,.brand{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header>div{justify-content:space-between;min-height:64px;padding:13px 0}
+.brand{font-size:16px;font-weight:550}
+.brand svg,.brand .symbol{width:30px;height:30px;background:var(--ink);color:white;border-radius:6px;flex-shrink:0}
+.brand .symbol{display:grid;place-items:center;font-size:12px;font-weight:500}
+header small{color:var(--muted);font-size:12px}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(22px,3vw,26px);line-height:1.35;margin-bottom:5px;font-weight:400}
+h2{font-size:16px;line-height:1.4;font-weight:500}
+h3{font-size:15px;font-weight:500}
+strong,b{font-weight:560}
+main{padding:24px 0 36px}
+button,select{font-size:13px;background:var(--paper);border:1px solid var(--line);border-radius:6px;cursor:pointer;padding:7px 12px;min-height:34px}
+button:hover:not(:disabled),select:hover{border-color:var(--accent)}
+button[aria-pressed=true]{color:var(--accent);background:var(--soft);border-color:var(--accent-line);font-weight:500}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(pointer:coarse){button,select{min-height:42px}}
+.between{justify-content:space-between}
+.between,.flex,.buttons{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.mark{background:var(--ink);width:30px;height:30px;display:flex;align-items:center;justify-content:center;gap:3px;border-radius:6px}
+.mark i{width:3px;background:var(--paper);border-radius:4px;height:8px}
+.mark i:nth-child(2){height:19px}
+.mark i:nth-child(3){height:13px}
+button:hover:not(:disabled),select:hover{border-color:var(--accent);color:var(--accent)}
+button:disabled{cursor:default;opacity:.46}
+button.main{background:var(--accent);border-color:var(--accent);color:var(--paper);font-weight:550}
+button.main:hover:not(:disabled){background:var(--accent-ink);color:var(--paper)}
+button.quiet{border-color:transparent;color:var(--accent);background:transparent;padding-inline:4px}
+.muted,.note,small{color:var(--muted);font-size:13px}
+.pill{display:inline-block;background:var(--soft);color:var(--accent-ink);font-size:12px;border-radius:8px;padding:4px 10px;font-weight:520}
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:18px;margin-top:21px;align-items:start}
+.box,details,dialog{background:var(--paper);border:1px solid var(--line);border-radius:8px}
+.side{padding:18px 14px 14px;background:#f2f3f5}
+.lesson:not([aria-pressed=true]){background:transparent}
+.lesson:hover{background:var(--paper)}
+.side>.between{padding:0 5px}
+.side select{margin:15px 0 12px;width:100%;background:var(--paper)}
+#lessons{display:grid;gap:5px}
+.lesson{display:block;text-align:left;width:100%;border:1px solid transparent;padding:10px 12px;min-width:0;overflow-wrap:anywhere}
+.lesson small{display:block;font-size:12px;margin-bottom:3px}
+.lesson b{display:block;font-size:15px;font-weight:560}
+.lesson[aria-pressed=true]{background:var(--soft);border-color:var(--accent-line);color:var(--accent)}
+.lesson[aria-pressed=true] small{color:var(--accent-ink)}
+.lesson .flag{font-size:12px;color:var(--warn)}
+#editor{padding:23px 25px}
+.kicker{color:var(--accent);font-size:12px;font-weight:550;overflow-wrap:anywhere}
+#title{font-size:clamp(20px,2.5vw,24px);margin:4px 0 3px;overflow-wrap:anywhere}
+#script{display:grid;gap:10px;margin:19px 0 21px}
+.sentence{display:grid;gap:12px;grid-template-columns:minmax(76px,16%) 1fr;align-items:baseline;overflow-wrap:anywhere;line-height:1.45;border-radius:8px;padding:10px 13px;background:var(--bg)}
+.sentence span{font-size:13px;font-weight:550;color:var(--accent)}
+.sentence.alt span{color:var(--accent-ink)}
+.sentence p{font-size:15px}
+.sentence.active{background:var(--soft);border-inline-start:3px solid var(--accent);padding-inline-start:10px}
+.warning{padding:13px;background:var(--warn-soft);color:var(--warn);border-radius:8px}
+.panel{border-top:1px solid var(--line);padding-top:16px;display:grid;gap:10px}
+#voices{display:flex;flex-wrap:wrap;gap:12px}
+#voices label{min-width:0;flex:1 1 140px;color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+#voices select{width:100%;margin-top:4px;color:var(--ink)}
+#speech-status{font-size:13px;color:var(--muted)}
+#speed{font-size:13px}
+#notice{color:var(--accent-ink);margin-top:8px;overflow-wrap:anywhere;font-size:13px}
+#notice:empty{display:none}
+details{margin-top:16px;padding:14px 19px}
+summary{cursor:pointer;font-weight:550;line-height:1.75}
+details p,details ul{margin:8px 0 0;color:var(--muted);font-size:13px}
+details li{overflow-wrap:anywhere}
+footer{margin-top:17px;font-size:12px;color:var(--muted)}
+dialog{width:min(640px,93vw);border:none;padding:24px;color:var(--ink)}
+dialog::backdrop{background:#25293552}
+dialog p{font-size:13px;color:var(--muted);margin:8px 0}
+textarea{display:block;width:100%;margin:12px 0;border:1px solid var(--line);border-radius:8px;min-height:210px;max-height:47vh;padding:13px;resize:vertical;font:14px/1.55 ui-monospace,monospace}
+#err{color:var(--bad);overflow-wrap:anywhere}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.side{padding:14px}.side select{margin:10px 0}#lessons{grid-template-columns:repeat(2,minmax(0,1fr))}.lesson{padding:8px}.lesson b{font-size:14px}#editor{padding:19px}main{padding:20px 0}.wide{display:none}.sentence{grid-template-columns:1fr;gap:3px}.buttons{gap:6px}button{padding:8px 10px}.flex{gap:7px}}
+@media(max-width:420px){header>div{gap:5px}button,select{font-size:13px}.lesson small{font-size:11px}.lesson b{font-size:13px}#editor{padding:14px}.sentence p{font-size:15px}}
+</style><link rel="stylesheet" href="../../listening/static/language.css"><script defer src="en.js"></script><script defer src="../../listening/static/language.js"></script>
+<header><div><div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Listening Lab</div><div class="flex"><span class="muted wide">本地处理 · 无需注册</span><button id="load">导入教材</button></div><div class="language-switch"></div></div></header>
+<main>
+  <div class="between"><div><h1>多版本教材听力工作台</h1><p class="muted">按版本和单元整理文本，校对分角色台词，试听并导出练习。</p></div><span class="pill" id="source">原创样例 · 虚构教材版本</span></div>
+  <div class="layout">
+    <section class="box side">
+      <div class="between"><h2>教材目录</h2><small id="count"></small></div>
+      <select id="edition" aria-label="筛选版本"></select>
+      <div id="lessons"></div>
+    </section>
+    <section class="box" id="editor">
+      <div class="between"><div class="kicker" id="meta"></div><button id="edit" class="quiet">编辑台词</button></div>
+      <h2 id="title" lang="en"></h2>
+      <p id="stats" class="muted"></p>
+      <div id="script" lang="en"></div>
+      <div class="panel">
+        <div class="between"><strong>本机试听</strong><div class="flex"><label for="speed" class="muted">语速</label><select id="speed"><option value="0.75">0.75 ×</option><option value="0.9" selected>0.9 ×</option><option value="1">1 ×</option><option value="1.1">1.1 ×</option></select></div></div>
+        <div id="voices"></div>
+        <div class="between">
+          <div class="buttons"><button class="main" id="play">▶ 试听</button><button id="stop" disabled>停止</button></div>
+          <div class="buttons"><button id="text">下载文稿</button><button id="export">导出练习 JSON</button></div>
+        </div>
+        <p id="speech-status" aria-live="polite"></p>
+        <p class="note">需要 WAV 文件时，可用配套 macOS 脚本处理导出的 JSON。语速和音色仅用于网页试听。</p>
+      </div>
+      <div id="notice" role="status"></div>
+    </section>
+  </div>
+  <details id="validation"><summary id="summary"></summary><p>同版本同单元中，标题和台词都相同的条目只保留一份。跨版本的同名课文保留，缺少内容的条目需补录才能导出。</p><ul id="issues"></ul></details>
+  <footer>独立重建的教学原型 · 不含真实教材、原工作流或录音。导入内容仅保留在当前页面，刷新即清除。请仅导入有权使用的文本。</footer>
+</main>
+<dialog id="modal" aria-labelledby="modalTitle">
+  <h2 id="modalTitle"></h2><p id="hint"></p>
+  <div class="between" id="tools"><input type="file" id="file" accept=".json,application/json" aria-label="选择本地 JSON 文件" style="max-width:100%"><button class="quiet" id="sample">下载样例 JSON</button></div>
+  <textarea id="raw" aria-label="可编辑的内容" rows="11" spellcheck="false"></textarea>
+  <p id="err" role="alert"></p>
+  <div class="between"><button id="reset" class="quiet">恢复原创样例</button><div class="buttons"><button id="cancel">取消</button><button id="save" class="main">保存</button></div></div>
+</dialog>
+<script>
+'use strict';
+const sample=[
+ {edition:'Harbor 7',unit:'Unit 2',title:'At the library',content:'Mia: Where shall we meet after class?\nLeo: Let’s meet at the library. The art room is closed today.\nMia: Does four o’clock work for you?\nLeo: I have a science club meeting at four. How about half past four?\nMia: Great. I’ll bring the map for our project.'},
+ {edition:'Harbor 7',unit:'Unit 4',title:'The wrong platform',content:'Sam: Our ticket says platform twelve.\nKay: The board says the train now leaves from platform six.\nSam: Is it still leaving at ten past ten?\nKay: Yes. We have seven minutes to get there.'},
+ {edition:'Meadow 7',unit:'Lesson 3',title:'At the library',lines:[{speaker:'Jo',text:'Can I borrow this guide to garden birds?'},{speaker:'Pat',text:'Of course. Please bring it back by next Friday.'},{speaker:'Jo',text:'May I take the field map too?'},{speaker:'Pat',text:'You can use the map here, but it needs to stay in the library.'}]},
+ {edition:'Meadow 7',unit:'Lesson 5',title:'A day by the river',lines:[{speaker:'Guide',text:'Welcome to the river trail. Please keep your notebook dry. At the first bridge, stop and listen for birds. We will have lunch near the old mill and return by bus.'}]},
+ {edition:'Orbit 8',unit:'Module 1',title:'A change of plans',content:'Rae: The museum tour has moved to Thursday.\nEli: I thought we had a match that afternoon.\nRae: We do. The tour ends at noon, and the match starts at three.\nEli: That leaves time for lunch. Let’s take the bus together.'},
+ {edition:'Orbit 8',unit:'Module 2',title:'The missing notebook',content:''}
+];
+sample.push({...sample[1]});
+const byId=id=>document.getElementById(id);
+const element=(tag,text,cls='')=>{const el=document.createElement(tag);el.textContent=text;el.className=cls;return el;};
+const clean=s=>typeof s==='string'?s.normalize('NFC').replace(/\s+/g,' ').trim():'';
+const makeLine=(speaker,text)=>{
+  speaker=clean(speaker);text=clean(text);
+  if(!speaker||speaker.length>45||/[:：]/.test(speaker)||!text||text.length>500||text.includes('[')||text.includes(']')||/[\p{Cc}\p{Cf}\p{Cs}]/u.test(speaker+text)) throw Error('请检查说话人及非空台词，每行台词限 500 字符，不支持方括号或控制字符。');
+  return {speaker,text};
+};
+function parseLines(item){
+  let lines;
+  if(Array.isArray(item.lines)){
+    lines=item.lines.map(row=>makeLine(row?.speaker,row?.text));
+  }else{
+    if(item.lines!==undefined||typeof item.content!=='string') throw Error('请提供 content 字符串或 lines 数组。');
+    lines=item.content.split(/\r\n|\n|\r/).map(s=>s.trim()).filter(Boolean).map(line=>{
+      const at=line.search(/:(?![0-9])|：/);
+      return at<0?makeLine('Narrator',line):makeLine(line.slice(0,at),line.slice(at+1));
+    });
+  }
+  if(lines.length>60 || new Set(lines.map(l=>l.speaker)).size>8 || lines.reduce((n,l)=>n+l.text.length,0)>8000) throw Error('每节最多 60 行、8 个角色、8,000 字符。');
+  return lines;
+}
+function normalize(data){
+  if(!Array.isArray(data))data=[data];
+  if(data.length<1||data.length>100)throw Error('一次可导入 1 至 100 条教材记录。');
+  const lessons=[],seen=new Set(),issues=[];
+  data.forEach((item,i)=>{
+    try{
+      const [edition,unit,title]=['edition','unit','title'].map(k=>clean(item?.[k]));
+      if(!edition||!unit||!title||Math.max(edition.length,unit.length,title.length)>120)throw Error('edition、unit、title 均为必填文本，每项限 120 字符。');
+      const lines=parseLines(item);
+      const key=JSON.stringify([edition,unit,title,lines]);
+      if(seen.has(key)){issues.push('第 '+(i+1)+' 条与已有内容重复，已合并。');return;}
+      seen.add(key);
+      lessons.push({edition,unit,title,lines});
+    }catch(e){throw Error('第 '+(i+1)+' 条 · '+e.message)}
+  });
+  return {lessons,issues};
+}
+let collection,selected=0,action='load',queueToken=0,voiceList=[],speaking=false;
+const synth=window.speechSynthesis;
+const lesson=()=>collection.lessons[selected];
+const textOf=l=>l.lines.map(x=>x.speaker+': '+x.text).join('\n');
+const report=msg=>{byId('notice').textContent=msg;};
+function refreshNav(){
+  const list=byId('lessons');list.replaceChildren();let n=0;
+  collection.lessons.forEach((l,i)=>{
+    if(byId('edition').value&&l.edition!==byId('edition').value)return;
+    const b=element('button','','lesson');b.setAttribute('aria-pressed',String(selected===i));
+    b.append(element('small',l.edition+' / '+l.unit),element('b',l.title));
+    if(!l.lines.length)b.append(element('span','待补录','flag'));
+    b.onclick=()=>{selected=i;draw()};list.append(b);n++;
+  });
+  byId('count').textContent=n+' 节';
+  const missing=collection.lessons.filter(l=>!l.lines.length).map(l=>l.edition+' / '+l.unit+' · 需要补录台词。');
+  byId('summary').textContent='内容检查　'+(collection.lessons.length-missing.length)+' 节可用 · '+collection.issues.length+' 条重复 · '+missing.length+' 节待补录';
+  byId('issues').replaceChildren(...collection.issues.concat(missing).map(s=>element('li',s)));
+}
+function load(data,original=false){
+  const parsed=normalize(data);collection=parsed;selected=0;
+  byId('source').textContent=original?'原创样例 · 虚构教材版本':'本地导入 · 仅本次有效';
+  byId('edition').replaceChildren(new Option('所有版本',''),...[...new Set(collection.lessons.map(l=>l.edition))].map(x=>new Option(x,x)));
+  draw();
+}
+function refreshVoices(){
+  if(speaking)return;
+  voiceList=synth&&window.SpeechSynthesisUtterance?synth.getVoices().filter(v=>v.localService&&/^en(-|_|$)/i.test(v.lang)):[];
+  const host=byId('voices');host.replaceChildren();
+  const ready=lesson().lines.length>0&&voiceList.length>0;
+  if(ready)[...new Set(lesson().lines.map(l=>l.speaker))].forEach((name,i)=>{
+    const label=element('label',name);const menu=document.createElement('select');menu.setAttribute('aria-label',name+' 的音色');
+    voiceList.forEach((v,j)=>menu.add(new Option(v.name+' · '+v.lang,String(j))));
+    menu.selectedIndex=i%voiceList.length;label.append(menu);host.append(label);
+  });
+  byId('play').disabled=!ready;
+  byId('speech-status').textContent=!lesson().lines.length?'请先补录这一节的台词。':ready?'仅使用本机英文语音。试听时会逐句高亮。':'当前浏览器没有可用的本机英文语音。仍可导出文稿或用配套脚本生成 WAV。';
+}
+function stop(message=''){
+  queueToken++;
+  if(speaking)synth.cancel();
+  speaking=false;
+  document.querySelectorAll('.sentence').forEach(el=>el.classList.remove('active'));
+  byId('stop').disabled=true;byId('play').disabled=!voiceList.length||!lesson()?.lines.length;
+  if(message)byId('speech-status').textContent=message;
+}
+function draw(){
+  stop();report('');refreshNav();
+  const l=lesson(),roles=[...new Set(l.lines.map(x=>x.speaker))];
+  byId('meta').textContent=l.edition+'  /  '+l.unit;
+  byId('title').textContent=l.title;
+  byId('stats').textContent=roles.length+' 个角色 · '+l.lines.length+' 行台词';
+  const area=byId('script');area.replaceChildren();
+  if(!l.lines.length)area.append(element('div','此单元只有标题，暂无内容。请点“编辑台词”补录后再导出。','warning'));
+  l.lines.forEach(row=>{
+    const div=element('div','','sentence'+(roles.indexOf(row.speaker)%2?' alt':''));
+    div.append(element('span',row.speaker),element('p',row.text));area.append(div);
+  });
+  byId('export').disabled=byId('text').disabled=!l.lines.length;refreshVoices();
+}
+function speak(){
+  if(!voiceList.length||!lesson().lines.length||speaking)return;
+  const token=++queueToken;
+  const lines=lesson().lines,roles=[...new Set(lines.map(l=>l.speaker))];
+  speaking=true;byId('stop').disabled=false;byId('play').disabled=true;
+  function playLine(i){
+    if(token!==queueToken)return;
+    if(i===lines.length){stop('本节试听已完成。');return;}
+    const row=lines[i],voiceIndex=byId('voices').querySelectorAll('select')[roles.indexOf(row.speaker)].value;
+    const u=new SpeechSynthesisUtterance(row.text);
+    u.voice=voiceList[Number(voiceIndex)];u.lang=u.voice.lang;u.rate=Number(byId('speed').value);
+    byId('speech-status').textContent='试听中 · '+(i+1)+' / '+lines.length+' · '+row.speaker;
+    document.querySelectorAll('.sentence').forEach((el,j)=>el.classList.toggle('active',i===j));
+    u.onend=()=>{if(token===queueToken)setTimeout(()=>playLine(i+1),330)};
+    u.onerror=()=>{if(token===queueToken)stop('无法播放。请选择其他本机音色，或使用离线导出脚本。')};
+    synth.speak(u);
+  }
+  playLine(0);
+}
+function download(name,data,type){
+  const url=URL.createObjectURL(new Blob([data],{type}));
+  const link=document.createElement('a');link.href=url;link.download=name;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);
+}
+function openModal(kind){
+  action=kind;if(speaking)stop('已停止试听。');byId('err').textContent='';
+  const edit=kind==='edit';
+  byId('modalTitle').textContent=edit?'编辑台词':'导入教材文本';
+  byId('hint').textContent=edit?'每行使用“角色名: 英文台词”。没有冒号时按旁白处理。':'选择 UTF-8 JSON 文件或粘贴内容。支持 content 和 lines 两种格式。导入成功后将替换当前目录，未导出的修改会丢失。';
+  byId('raw').value=edit?textOf(lesson()):JSON.stringify(sample.slice(0,1),null,2);
+  byId('file').value='';byId('tools').style.display=edit?'none':'flex';byId('reset').hidden=edit;
+  byId('save').textContent=edit?'保存修改':'确认导入';byId('modal').showModal();
+}
+byId('edition').onchange=()=>{selected=collection.lessons.findIndex(l=>!byId('edition').value||l.edition===byId('edition').value);draw()};
+byId('load').onclick=()=>openModal('load');byId('edit').onclick=()=>openModal('edit');
+byId('cancel').onclick=()=>byId('modal').close();
+byId('sample').onclick=()=>download('example-editions.json',JSON.stringify(sample,null,2),'application/json');
+byId('file').onchange=async e=>{
+  const file=e.target.files[0];if(!file)return;
+  byId('raw').value='';byId('err').textContent='';
+  if(file.size>1000000){byId('err').textContent='文件过大，请拆分至 1 MB 以内。';return}
+  try{const value=await file.text();if(action==='load'&&e.target.files[0]===file)byId('raw').value=value}
+  catch{byId('err').textContent='读取失败，请确认文件为 UTF-8 JSON。'}
+};
+byId('save').onclick=()=>{
+  try{
+    const raw=byId('raw').value;
+    if(action==='edit'){
+      const lines=parseLines({content:raw});if(!lines.length)throw Error('请至少输入一行有效台词。');
+      lesson().lines=lines;draw();report('修改已保留在当前页面。关闭前请导出练习。');
+    }else{
+      if(new Blob([raw]).size>1000000)throw Error('导入数据上限为 1 MB。');
+      load(JSON.parse(raw));report('已导入本地文本。');
+    }
+    byId('modal').close();
+  }catch(e){byId('err').textContent=e instanceof SyntaxError?'JSON 格式错误，请核对双引号、逗号与括号。':e.message}
+};
+byId('reset').onclick=()=>{load(sample,true);byId('modal').close()};
+byId('export').onclick=()=>download('lesson.json',JSON.stringify(lesson(),null,2),'application/json');
+byId('text').onclick=()=>download('lesson.txt',lesson().edition+' / '+lesson().unit+'\n'+lesson().title+'\n\n'+textOf(lesson()),'text/plain;charset=utf-8');
+byId('play').onclick=speak;byId('stop').onclick=()=>stop('已停止试听。');
+window.addEventListener('pagehide',()=>stop());
+load(sample,true);synth?.addEventListener?.('voiceschanged',refreshVoices);
+</script>
+</html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Listening Lab · 英语听力工作台</title>
+    <link rel="icon" href="/icon.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/language.css">
+    <script defer src="/en.js"></script>
+    <script defer src="/language.js"></script>
+    <script src="/app.js" defer></script>
+    <script src="/actions.js" defer></script>
+  </head>
+  <body>
+    <aside>
+      <div class="brand">
+        <img src="/icon.svg" alt="" />
+        <div>Listening Lab<small>英语听力工作台</small></div>
+      </div>
+      <div class="language-switch"></div>
+      <nav id="nav" aria-label="工作区"></nav>
+      <div class="source" id="engine">连接本机服务…</div>
+    </aside>
+    <main>
+      <header id="heading"></header>
+      <section id="view"><p>正在读取听力材料…</p></section>
+    </main>
+    <dialog id="panel" aria-labelledby="modalTitle"></dialog>
+    <div id="notice" role="status" hidden></div>
+    <noscript>请启用 JavaScript 以使用听力工作台。</noscript>
+  </body>
+</html>
