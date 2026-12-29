@@ -1,6 +1,6 @@
 # Listening Lab · 多版本教材听力工作台
 
-**[在线体验](https://rita020903.github.io/Listening-Lab/?lang=zh)** · [一分钟导览](https://rita020903.github.io/Listening-Lab/?lang=zh&tour=1) · [English](README.md) · [个人作品集](https://rita020903.github.io/AI-QA-Lab/portfolio/?lang=zh) · [下载源码](https://github.com/Rita020903/Listening-Lab/archive/refs/heads/main.zip)
+**[在线体验](https://rita020903.github.io/Listening-Lab/?lang=zh)** · [一分钟导览](https://rita020903.github.io/Listening-Lab/?lang=zh&tour=1) · [English](README.md) · [个人作品集](https://rita020903.github.io/Rita020903/?lang=zh) · [下载源码](https://github.com/Rita020903/Listening-Lab/archive/refs/heads/main.zip)
 
 **两版教材都有一课叫 *At the library*。给学生放的是哪一版？** 对比 Harbor 7 和 Meadow 7，再看看只有练习题、没有听力稿的片段会怎样处理。
 

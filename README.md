@@ -1,6 +1,6 @@
 # Listening Lab
 
-**[Live demo](https://rita020903.github.io/Listening-Lab/?lang=en)** · [60-second tour](https://rita020903.github.io/Listening-Lab/?lang=en&tour=1) · [中文](README.zh-CN.md) · [Portfolio](https://rita020903.github.io/AI-QA-Lab/portfolio/) · [Download source](https://github.com/Rita020903/Listening-Lab/archive/refs/heads/main.zip)
+**[Live demo](https://rita020903.github.io/Listening-Lab/?lang=en)** · [60-second tour](https://rita020903.github.io/Listening-Lab/?lang=en&tour=1) · [中文](README.zh-CN.md) · [Portfolio](https://rita020903.github.io/Rita020903/) · [Download source](https://github.com/Rita020903/Listening-Lab/archive/refs/heads/main.zip)
 
 **Two textbooks both have a lesson called *At the library*. Which recording belongs to which class?** Compare the scripts in Harbor 7 and Meadow 7, then check what happens when an exercise has questions but no dialogue.
 
