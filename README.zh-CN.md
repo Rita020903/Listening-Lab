@@ -1,8 +1,8 @@
 # Listening Lab · 多版本教材听力工作台
 
-**[在线体验](https://rita020903.github.io/Listening-Lab/?lang=zh)** · [English](README.md) · [下载源码](https://github.com/Rita020903/Listening-Lab/archive/refs/heads/main.zip)
+**[在线体验](https://rita020903.github.io/Listening-Lab/?lang=zh)** · [一分钟导览](https://rita020903.github.io/Listening-Lab/?lang=zh&tour=1) · [English](README.md) · [个人作品集](https://rita020903.github.io/AI-QA-Lab/portfolio/?lang=zh) · [下载源码](https://github.com/Rita020903/Listening-Lab/archive/refs/heads/main.zip)
 
-对比 Harbor 7 和 Meadow 7 的同名课文，再打开 *The missing notebook*，核对原稿并补齐缺少的台词。
+**两版教材都有一课叫 *At the library*。给学生放的是哪一版？** 对比 Harbor 7 和 Meadow 7，再看看只有练习题、没有听力稿的片段会怎样处理。
 
 > 在线版通过 Pyodide 在浏览器里运行 Python 和 SQLite。刷新页面会重置示例工作区。在线版可以试听、导出 WAV、字幕和 ZIP。首次合成会从 jsDelivr 加载 [meSpeak 2.0.2](https://www.npmjs.com/package/mespeak/v/2.0.2)（GPL）和英语声线，台词留在浏览器中。使用系统声线或长期保存教材库请运行本机版。
 
@@ -10,9 +10,19 @@
 
 [原稿格式](docs/extraction.md) · [配置英语声线](docs/voices.md) · [HTTP 接口与脚本](docs/api.md)
 
-两版教材都有 *At the library*。第一篇让学生听出碰面的时间，第二篇让学生听懂借阅规则。按标题去重会丢掉一篇。如果把练习题也送进合成器，听力音频还会提前读出答案。
+## 我的实践和重建范围
 
-Listening Lab 让内容编辑先看原文和提取结果，核对需要朗读的句子，再给角色分配声线并批量生成整课。每句都能回到听力稿，也能单独下载。三册教材及台词均为原创模拟样例。
+我曾使用 Coze 搭建工作流，把不同版本的教材作为输入。原工作流配置没有留存，音频处理方式也无法确认。这次独立重建时，我从内容编辑在播放前要核对的一件事出发，重新设计了听力稿提取、角色分流和语音合成。**这一页里，学生究竟应该听到哪几句？**
+
+## 从原型到编辑工作台
+
+**同名课文要能共存。** 我先用[早期原型](examples/prototype/README.zh-CN.md)试了同名异稿。搜索 *At the library* 并查看原文，Harbor 7 里的 Mia 和 Leo 在约放学后见面，Meadow 7 里的 Jo 和 Pat 在讨论借阅鸟类图鉴。工作台用版本、单元、标题和文稿一起判断重复，两课都保留。重复收录的 *The wrong platform* 则只入库一次。详见[提取测试](tests/test_extract.py)。
+
+**稿件不完整时停下来。** 页面里可以有音轨编号、指令和练习题，却连一句可朗读的正文都没有。在「质量检查」打开 *The missing notebook*，编辑要先补齐并确认听力稿，避免把练习题当作台词读出来。
+
+**录音能回到对应的稿件。** 我把播放原型扩展成带有生成队列的编辑工作台。每次生成都保存当时的稿件版本和声线设置。编辑可以单独试听一个角色，改稿后对比前后两次录音。[流程测试](tests/test_pipeline.py)会检查后续编辑是否影响已提交的任务。
+
+三册教材及台词均为原创模拟样例。
 
 ## 本机启动
 
@@ -88,9 +98,9 @@ python3 -m unittest discover -v
 - 自动化测试用模拟语音样本验证文件、时间轴、HTTP 和并发行为。[接口示例](docs/api.md)可在真实设备上生成并下载一课。音色、速度和可用声线数量取决于本机系统。
 - 此项目面向单机试用。处理材料前请确认使用权限。发布仓库时仅包含源码和虚构样例。分享录音前请自行核对教材与所用声音的使用条件。
 
-## 重建范围
+## 语音分流的范围
 
-根据教育文本清洗、分类、质检及英语听力工具的实践独立重建。原 Coze 配置未留存。公开版以可检查的规则解析带标记的英文听力稿，按角色分流文本再合成声音。输入是文本，不支持从已有混音中分离说话人，也不自动推断任意版式中的缺失台词。
+公开版按角色分流带标记的英文台词，再合成声音。输入是文本，不支持从已有混音中分离说话人，也不自动推断任意版式中的缺失台词。
 
 [MIT License](LICENSE)
 

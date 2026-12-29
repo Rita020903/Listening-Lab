@@ -1,14 +1,26 @@
 # Listening Lab
 
-**[Try the live demo](https://rita020903.github.io/Listening-Lab/)** · [中文](README.zh-CN.md) · [Download source](https://github.com/Rita020903/Listening-Lab/archive/refs/heads/main.zip)
+**[Live demo](https://rita020903.github.io/Listening-Lab/?lang=en)** · [60-second tour](https://rita020903.github.io/Listening-Lab/?lang=en&tour=1) · [中文](README.zh-CN.md) · [Portfolio](https://rita020903.github.io/AI-QA-Lab/portfolio/) · [Download source](https://github.com/Rita020903/Listening-Lab/archive/refs/heads/main.zip)
 
-Compare *At the library* in Harbor 7 and Meadow 7, then open *The missing notebook* to complete a script before assigning voices.
+**Two textbooks both have a lesson called *At the library*. Which recording belongs to which class?** Compare the scripts in Harbor 7 and Meadow 7, then check what happens when an exercise has questions but no dialogue.
 
 > The demo runs Python and SQLite in your browser using Pyodide. Reloading resets the sample workspace. Preview voices and export WAV, subtitles or ZIP in this tab. The first synthesis loads [meSpeak 2.0.2](https://www.npmjs.com/package/mespeak/v/2.0.2) (GPL) and English voices from jsDelivr. Text stays in the browser. The local app supports system voices and a persistent library.
 
 [Input layouts](docs/extraction.md) · [Speech setup](docs/voices.md) · [HTTP example](docs/api.md)
 
-Two textbooks both contain *At the library*. One dialogue is about meeting after class, the other about borrowing a guide. This local editing tool keeps both, filters out classroom instructions and questions, and lets you assign each speaker a voice before generating English listening exercises. All lessons are fictional. Choose **EN** or **中文** to switch languages in place. English opens by default. Detailed reference guides are in Chinese.
+## My starting point
+
+I used Coze to build a workflow that took material from multiple textbook editions as input. The original configuration is unavailable, including how it handled audio. For this independent rebuild, I designed the extraction rules, speaker assignments and speech generation around a question an editor can answer before pressing play. Which lines should students actually hear?
+
+## How the editor evolved
+
+**Keep both lessons.** I used the [first prototype](examples/prototype/) to try a case where titles collide. In **Voice studio**, search for *At the library* and choose **View source**. Harbor 7 has Mia and Leo arranging to meet after class. Meadow 7 has Jo and Pat discussing a bird guide. Both survive because the app compares edition, unit, title and script. The repeated copy of *The wrong platform* is skipped. See the [extraction tests](tests/test_extract.py).
+
+**Give editors a chance to intervene.** A page can contain a track number, instructions and questions without a single spoken line. In **Quality checks**, *The missing notebook* waits for an editor to supply and confirm a script. Generating speech from the worksheet would read the exercise aloud.
+
+**Make a recording traceable.** I expanded the prototype into an editor with a render queue. Each job keeps the script revision and voice settings used to produce it. Editors can check a single speaker against the script, make an edit and compare the next take with the previous one. [Pipeline tests](tests/test_pipeline.py) check that later edits leave earlier jobs intact.
+
+All lessons are fictional. Choose **EN** or **中文** to switch languages in place. English opens by default. Detailed reference guides are in Chinese.
 
 ## Run locally
 
@@ -64,7 +76,7 @@ Tests simulate the speech engine and exercise the parser, HTTP API, SQLite queue
 
 The loopback server stores source sections, edits, jobs and exports under `.listening/` by default. Use a separate directory for each running instance. `--empty` skips seeding on first launch only. Keep private workspaces out of version control. Only process material you have permission to use and check the terms for your selected voices before distributing recordings.
 
-This independent reconstruction uses explicit text rules and speaker labels. The original workflow configuration was unavailable. The app generates speech from text and does not separate voices in an existing recording. Review pronunciation and teaching suitability by ear.
+The app assigns text to voices using speaker labels and generates new speech. It cannot isolate speakers from an existing recording. Review pronunciation and teaching suitability by ear.
 
 [MIT License](LICENSE)
 
