@@ -6,37 +6,37 @@
       "title": "Same lesson title, different scripts. Which one will play?",
       "steps": [
         [
-          "Compare editions",
-          "Search for “At the library” in Voice studio. Compare Harbor 7 and Meadow 7 with View source."
+          "Hear the dialogue",
+          "Use Play all to hear Mia and Leo in turn. Select a numbered clip to replay one line."
         ],
         [
-          "Route the voices",
-          "Choose one edition. Assign each speaker a voice and preview a line before generating audio."
+          "Switch editions",
+          "Select Meadow 7 to hear Jo and Pat. Try a different voice under Voice routing."
         ],
         [
           "Listen to one speaker",
-          "In Audio queue, open Play recording. Select a speaker and use a caption to jump to that line."
+          "Generate audio, then open Play recording in Audio queue. Select a speaker and click a caption."
         ]
       ],
-      "locate": "Locate the lesson search"
+      "locate": "Locate Play all"
     },
     "zh": {
       "title": "两本教材有同名课文，生成的音频会读哪一篇？",
       "steps": [
         [
-          "核对版本",
-          "在「配音工作台」搜索 At the library。点「查看原文」，比较 Harbor 7 和 Meadow 7。"
+          "听一遍对话",
+          "点「连播台词」听 Mia 和 Leo 的对话。点角色轨道上的编号，单独听一句。"
         ],
         [
-          "分配声线",
-          "选定一个版本，为各角色分配声线，试听一句再生成音频。"
+          "切换教材版本",
+          "切到同名课文 Meadow 7，听听 Jo 和 Pat 的对话。在「语音分流」里试试其他声线。"
         ],
         [
           "单听角色",
-          "在「生成队列」点「试听成品」。切到单个角色，点击字幕跳到对应台词。"
+          "生成音频后，在「生成队列」点「试听成品」。选一个角色，点字幕跳到对应台词。"
         ]
       ],
-      "locate": "定位课文搜索"
+      "locate": "定位「连播台词」"
     }
   };
   const tour = document.createElement("details");
@@ -76,7 +76,7 @@
   translate();
 
   locate.addEventListener("click", () => {
-    const target = document.querySelector("#query");
+    const target = document.querySelector("#playAll:enabled");
     if (!target) return;
     target.classList.add("demo-spotlight");
     target.addEventListener("blur", () => target.classList.remove("demo-spotlight"), { once: true });

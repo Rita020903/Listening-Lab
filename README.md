@@ -2,11 +2,11 @@
 
 **[Live demo](https://rita020903.github.io/Listening-Lab/?lang=en)** · [60-second tour](https://rita020903.github.io/Listening-Lab/?lang=en&tour=1) · [中文](README.zh-CN.md) · [Portfolio](https://rita020903.github.io/Rita020903/) · [Download source](https://github.com/Rita020903/Listening-Lab/archive/refs/heads/main.zip)
 
-Turn textbook dialogues into listening exercises. Extract scripts by edition, assign a voice to each speaker, preview individual lines and export audio with subtitles.
+Direct a textbook dialogue in your browser. Extract a script, cast the voices and listen to the conversation line by line. Export a full recording, individual speaker tracks and timed subtitles.
 
-[![Listening Lab shows two editions of At the library. The Harbor 7 script assigns different voices to Mia and Leo and offers a play button for each line.](docs/screenshots/demo-en.jpg)](https://rita020903.github.io/Listening-Lab/?lang=en)
+[![Five numbered lines on Mia and Leo’s tracks for At the library, with the script and voice controls below.](docs/screenshots/demo-en.jpg)](https://rita020903.github.io/Listening-Lab/?lang=en)
 
-**Which recording belongs to which class?** Open *At the library* in Harbor 7, then in Meadow 7. The two sample lessons share a title. Listen to the first line of each to hear how the scripts differ.
+**Try it with *At the library*.** Choose **Play all** to hear Mia and Leo in Harbor 7. Select a numbered clip to replay one line. Switch to **Meadow 7** to hear how the same title leads to a different conversation.
 
 > The demo runs Python and SQLite in your browser using Pyodide. Reloading resets the sample workspace. Preview voices and export WAV, subtitles or ZIP in this tab. The first synthesis loads [meSpeak 2.0.2](https://www.npmjs.com/package/mespeak/v/2.0.2) (GPL) and English voices from jsDelivr. Text stays in the browser. The local app supports system voices and a persistent library.
 
@@ -18,7 +18,7 @@ I used Coze to build a workflow that took material from multiple textbook editio
 
 ## How the editor evolved
 
-**Keep both lessons.** I used the [first prototype](examples/prototype/) to try a case where titles collide. In **Voice studio**, search for *At the library* and choose **View source**. Harbor 7 has Mia and Leo arranging to meet after class. Meadow 7 has Jo and Pat discussing a bird guide. Both survive because the app compares edition, unit, title and script. The repeated copy of *The wrong platform* is skipped. See the [extraction tests](tests/test_extract.py).
+**Keep both lessons.** I used the [first prototype](examples/prototype/) to try a case where titles collide. Switch editions above the speaker tracks in **Voice studio** and choose **View source**. Harbor 7 has Mia and Leo arranging to meet after class. Meadow 7 has Jo and Pat discussing a bird guide. Both survive because the app compares edition, unit, title and script. The repeated copy of *The wrong platform* is skipped. See the [extraction tests](tests/test_extract.py).
 
 **Give editors a chance to intervene.** A page can contain a track number, instructions and questions without a single spoken line. In **Quality checks**, *The missing notebook* waits for an editor to supply and confirm a script. Generating speech from the worksheet would read the exercise aloud.
 
@@ -46,8 +46,8 @@ You can import and edit without voices. Restart after adding voices. The server 
 
 ## A five-minute walkthrough
 
-1. In **Voice studio**, search for *At the library*. Select the Harbor 7 and Meadow 7 versions. Use **View source** to compare source and cleaned lines.
-2. Open *The last ferry*. Preview the narrator, Nora and Finn. Set their voices, target rates (100–210 words per minute) and a pause (0–5,000 ms). Choose **Generate audio** or **Save and generate**.
+1. In **Voice studio**, switch between the two editions of *At the library*. Use **View source** to compare the original text with the extracted script. The numbered columns show speaking order. The recording gets its timing from the generated audio.
+2. Use **Lessons** or **Find lessons** to open *The last ferry*. Preview the narrator, Nora and Finn. Set their voices, target rates (100–210 words per minute) and a pause (0–5,000 ms). Choose **Generate audio** or **Save and generate**.
 3. In **Audio queue**, open **Play recording**. Switch from full lesson to one speaker. Clicking a line seeks to its start on the selected track. **Download all ZIP** includes the full WAV, per-line clips, speaker tracks, SRT subtitles and a JSON manifest. WAV output is 22,050 Hz mono 16-bit PCM.
 4. In **Quality checks**, find *The missing notebook*. Track 02 has a question but no transcript. Choose **Review and complete**, then **Use sample script**, review, confirm and save. The job queue preserves previous renders even after edits.
 5. In **Import**, preview the new lesson template. Only two spoken lines should survive. Import, preview again and confirm the duplicate is skipped. Edit one line and reimport to test a conflicting transcript.

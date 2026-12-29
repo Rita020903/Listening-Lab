@@ -18,18 +18,18 @@
     <script src="./listening/static/actions.js" defer></script>
   </head>
   <body>
-    <aside>
+    <div class="masthead"><div class="mast">
       <div class="brand">
         <img src="./listening/static/icon.svg" alt="" />
-        <div>Listening Lab<small>英语听力工作台</small></div>
+        <div>Listening Lab</div>
       </div>
-      <span id="demo-label" translate="no"></span><div class="language-switch"></div>
       <nav id="nav" aria-label="工作区"></nav>
-      <div class="source" id="engine">连接本机服务…</div>
-    </aside>
+      <span id="demo-label" translate="no"></span><div class="language-switch"></div>
+    </div></div>
     <main>
       <header id="heading"></header>
       <section id="view"><p>正在读取听力材料…</p></section>
+      <footer class="source" id="engine">连接本机服务…</footer>
     </main>
     <dialog id="panel" aria-labelledby="modalTitle"></dialog>
     <div id="notice" role="status" hidden></div>

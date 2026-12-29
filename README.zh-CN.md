@@ -2,11 +2,11 @@
 
 **[在线体验](https://rita020903.github.io/Listening-Lab/?lang=zh)** · [一分钟导览](https://rita020903.github.io/Listening-Lab/?lang=zh&tour=1) · [English](README.md) · [个人作品集](https://rita020903.github.io/Rita020903/?lang=zh) · [下载源码](https://github.com/Rita020903/Listening-Lab/archive/refs/heads/main.zip)
 
-从不同版本的教材中提取听力稿，为每个角色分配声线。编辑可以逐句试听，再导出整课音频、字幕和角色分轨。
+把教材里的对话做成听力练习。提取台词后，给每个角色选声线、调语速，连播整段或单独试听某一句，再导出整课录音、角色分轨和字幕。
 
-[![Listening Lab 配音工作台列出两版同名课文。Harbor 7 的 Mia 和 Leo 分别使用不同声线，五句台词都可以单独试听。](docs/screenshots/demo-zh-CN.jpg)](https://rita020903.github.io/Listening-Lab/?lang=zh)
+[![At the library 的五句台词依次排在 Mia 和 Leo 的轨道上，下方可以核对台词、调整声线和语速。](docs/screenshots/demo-zh-CN.jpg)](https://rita020903.github.io/Listening-Lab/?lang=zh)
 
-**两版教材都有一课叫 *At the library*，怎样确认录音对应哪一版？** 分别打开 Harbor 7 和 Meadow 7 的模拟课文，试听第一句，比较两版的角色和台词。
+**两版教材都有一课叫 *At the library*，怎样确认录音对应哪一版？** 点「连播台词」听 Harbor 7 里的 Mia 和 Leo 对话，点轨道上的编号单听一句。再切到 Meadow 7，听听换了谁、说了什么。
 
 > 在线版通过 Pyodide 在浏览器里运行 Python 和 SQLite。刷新页面会重置示例工作区。在线版可以试听、导出 WAV、字幕和 ZIP。首次合成会从 jsDelivr 加载 [meSpeak 2.0.2](https://www.npmjs.com/package/mespeak/v/2.0.2)（GPL）和英语声线，台词留在浏览器中。使用系统声线或长期保存教材库请运行本机版。
 
@@ -20,7 +20,7 @@
 
 ## 从原型到编辑工作台
 
-**同名课文要能共存。** 我先用[早期原型](examples/prototype/README.zh-CN.md)试了同名异稿。搜索 *At the library* 并查看原文，Harbor 7 里的 Mia 和 Leo 在约放学后见面，Meadow 7 里的 Jo 和 Pat 在讨论借阅鸟类图鉴。工作台用版本、单元、标题和文稿一起判断重复，两课都保留。重复收录的 *The wrong platform* 则只入库一次。详见[提取测试](tests/test_extract.py)。
+**同名课文要能共存。** 我先用[早期原型](examples/prototype/README.zh-CN.md)试了同名异稿。在角色轨道上方切换 *At the library* 的教材版本并查看原文，Harbor 7 里的 Mia 和 Leo 在约放学后见面，Meadow 7 里的 Jo 和 Pat 在讨论借阅鸟类图鉴。工作台用版本、单元、标题和文稿一起判断重复，两课都保留。重复收录的 *The wrong platform* 则只入库一次。详见[提取测试](tests/test_extract.py)。
 
 **稿件不完整时停下来。** 页面里可以有音轨编号、指令和练习题，却连一句可朗读的正文都没有。在「质量检查」打开 *The missing notebook*，编辑要先补齐并确认听力稿，避免把练习题当作台词读出来。
 
@@ -52,9 +52,11 @@ python3 run.py
 
 | 打开位置 | 试一试 | 应该看到什么 |
 | --- | --- | --- |
-| 配音工作台 → 搜索 `At the library` | 切换 Harbor 7 和 Meadow 7，对照原文 | 前者是 Mia 与 Leo，后者是 Jo 与 Pat。两个版本各自保留 |
-| 配音工作台 → Orbit 8 → The last ferry | 试听旁白、Nora 和 Finn，调整停顿，然后生成 | 三个角色按原顺序交替。打开「试听成品」，切换角色或点击台词定位 |
+| 配音工作台 → `At the library` | 切换 Harbor 7 和 Meadow 7，对照原文 | 前者是 Mia 与 Leo，后者是 Jo 与 Pat。两个版本各自保留 |
+| 听力材料 → Orbit 8 → The last ferry | 试听旁白、Nora 和 Finn，调整停顿，然后生成 | 三个角色按原顺序交替。打开「试听成品」，切换角色或点击台词定位 |
 | 质量检查 → The missing notebook | 核对 Track 02 下缺失的正文，填入模拟稿，勾选确认并保存 | 原始片段依然可查，补录版本可以生成。再次编辑后，旧录音仍可在队列打开 |
+
+用「搜索与筛选」按教材、类型或状态查找课文。角色轨道上的编号代表发言顺序，生成后可在「试听成品」查看根据真实音频计算的时长和字幕时间。
 
 **第一次运行**可见 3 册教材、9 个听力片段，重复 1 条，入库 8 课。其中 7 课共 30 句可合成，另有 1 课待补录。批量生成默认勾选当前筛选范围内尚未生成的有效稿，每批最多 25 课。这些数字来自随附样例。
 

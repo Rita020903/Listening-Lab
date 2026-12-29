@@ -15,6 +15,7 @@ const pages = {
 };
 const paths = {
   play: "M7 4l13 8-13 8z",
+  filter: "M3 7h5m4 0h9M3 17h9m4 0h5M8 4v6h4V4zM12 14v6h4v-6z",
   stop: "M6 6h12v12H6z",
   add: "M12 5v14M5 12h14",
   close: "M6 6l12 12M6 18 18 6",
@@ -70,6 +71,7 @@ Eli: Thank you. I'll put it in my bag now.`;
 const defaults = () => ({ edition: "", kind: "", state: "", query: "" });
 let data,
   page = "studio",
+  filtersOpen = false,
   selected = "",
   filters = defaults(),
   book = { edition: "Practice 1", raw: sample },
@@ -79,24 +81,24 @@ let drafts = new Map();
 const draft = (l) => drafts.get(l.id) || l;
 function render() {
   $("#nav").innerHTML =
-    "<small>工作区</small>" +
     Object.entries(pages)
       .map(
-        ([key, [cn, en]]) =>
-          `<button data-act="page" data-key="${key}" ${page === key ? 'aria-current="page"' : ""}>${icon(key, 18)}<span>${cn}<small>${en}</small></span>${key === "check" && data.lessons.some(needs) ? tag(data.lessons.filter(needs).length) : ""}</button>`,
+        ([key, [cn]]) =>
+          `<button data-act="page" data-key="${key}" ${page === key ? 'aria-current="page"' : ""}>${icon(key, 18)}<span>${cn}</span>${key === "check" && data.lessons.some(needs) ? tag(data.lessons.filter(needs).length) : ""}</button>`,
       )
       .join("");
   const voices = data.audio.voices.length;
   $("#engine").innerHTML =
     `${data.audio.engine === "meSpeak" ? "浏览器工作区" : "本地工作区"}<small>${voices ? h(data.audio.engine) + " · " + voices + " 种英语声线" : "未检测到英语声线"}</small>`;
   const actions = {
-    studio: btn("page", "导入教材", "", "import", "add") + btn("batch", "批量生成", "primary", "", "batch"),
+    studio: "",
     import: btn("page", "返回工作台", "", "studio"),
     queue: btn("refresh", "刷新队列") + btn("batch", "批量生成", "primary", "", "batch"),
     check: btn("page", "查看教材", "", "import"),
     help: btn("page", "开始配音", "primary", "studio"),
   };
-  $("#heading").innerHTML =
+  $("#heading").hidden = page === "studio";
+  $("#heading").innerHTML = page === "studio" ? "" :
     `<div><small>LISTENING LAB &nbsp; / &nbsp; ${pages[page][1].toUpperCase()}</small><h1>${pages[page][0]}</h1></div><div class="row">${actions[page]}</div>`;
   document.title = pages[page][0] + " · Listening Lab";
   $("#view").innerHTML = { studio, import: ingestion, queue, check, help }[page]();
@@ -123,31 +125,33 @@ function visible() {
 function studio() {
   const versions = Object.fromEntries(data.lessons.map((l) => [l.edition, l.edition]));
   const count = data.lessons.filter(needs).length;
-  return `<div class="filters">${filter("edition", "教材版本", versions, "全部版本")}${filter("kind", "类型", kind, "全部类型")}${filter("state", "状态", states, "全部状态")}${btn("reset", "重置", "link")}<span class="end sub">${data.lessons.length - count} 课文稿完整 &nbsp; · &nbsp; ${count} 课待复核</span></div>
+  return `<div class="shelf">
+  <label class="picker"><span>听力材料</span><select class="pool" id="pool" aria-label="听力材料"></select></label>
+  <button type="button" data-act="filters" aria-controls="finder" aria-expanded="${filtersOpen}">${icon("filter")}搜索与筛选</button>
+  ${btn("batch", "批量生成", "", "", "batch")}
+</div>
+<div class="filters" id="finder" ${filtersOpen ? "" : "hidden"}>
+  <label class="search">${icon("search")}<input id="query" type="search" value="${h(filters.query)}" placeholder="搜索课名、单元或角色" aria-label="搜索课名、单元或角色"></label>
+  ${filter("edition", "教材版本", versions, "全部版本")}${filter("kind", "类型", kind, "全部类型")}${filter("state", "状态", states, "全部状态")}${btn("reset", "重置", "link")}
+  <span class="sub">${data.lessons.length - count} 课文稿完整 &nbsp; · &nbsp; ${count} 课待复核</span>
+</div>
 ${data.audio.voices.length ? "" : `<div class="warning row">${h(data.audio.message)}${btn("page", "查看配置方法", "link", "help")}</div>`}
-<div class="split"><article><div class="section compact"><h2>听力材料 <span class="sub" id="count"></span></h2><span class="sub">${data.lessons.every((l) => l.demo) && data.lessons.length ? "模拟教材" : "本地教材"}</span></div>
-<label class="search">${icon("search")}<input id="query" type="search" value="${h(filters.query)}" placeholder="搜索课名、单元或角色" aria-label="搜索课名、单元或角色"></label>
-<div class="pool" id="pool"></div></article><div id="detail"></div></div>`;
+<div id="detail"></div>`;
+}
+function drawOptions(lessons = visible()) {
+  const picker = $("#pool");
+  picker.disabled = lessons.length === 0;
+  picker.innerHTML = lessons.map((l) => {
+    const state = drafts.has(l.id) ? "未保存" : states[stateOf(l)];
+    return option(l.id, `${l.edition} · ${l.unit} · ${l.title} · ${state}`, selected);
+  }).join("") || option("", "暂无材料", "");
+  const toggle = $('[data-act="filters"]');
+  toggle.classList.toggle("active", Object.values(filters).some(Boolean));
 }
 function drawList() {
   const lessons = visible();
   if (!lessons.some((x) => x.id === selected)) selected = lessons[0]?.id || "";
-  $("#count").textContent = lessons.length;
-  $("#pool").innerHTML =
-    lessons
-      .map((l) => {
-        const st = stateOf(l);
-        return `<button data-act="choose" data-key="${l.id}" ${l.id === selected ? 'aria-current="true"' : ""}><div><span>${h(l.edition)} · ${h(l.unit)}</span>${tag(drafts.has(l.id) ? "未保存" : states[st], st === "check" ? "amber" : st === "working" ? "blue" : "")}</div><strong>${h(l.title)}</strong></button>`;
-      })
-      .join("") || blank("暂无材料");
-  const pick = $("#pool [aria-current]");
-  if (pick) {
-    const pool = $("#pool");
-    const rect = pick.getBoundingClientRect();
-    const bounds = pool.getBoundingClientRect();
-    if (rect.bottom > bounds.bottom) pool.scrollTop += rect.bottom - bounds.bottom;
-    else if (rect.top < bounds.top) pool.scrollTop += rect.top - bounds.top;
-  }
+  drawOptions(lessons);
   $("#detail").innerHTML = selected
     ? detail(byId(selected))
     : data.lessons.length
@@ -162,7 +166,7 @@ function roleRows(l) {
   return speakers(l)
     .map((speaker, i) => {
       const route = draft(l).routes[speaker];
-      return `<div class="routing" data-role="${i}"><span><strong>${h(speaker)}</strong> <span class="sub">${l.lines.filter((x) => x.speaker === speaker).length} 句</span></span>
+      return `<div class="routing tone-${i % 5}" data-role="${i}"><span class="person"><strong>${h(speaker)}</strong> <span class="sub">${l.lines.filter((x) => x.speaker === speaker).length} 句</span></span>
 <select aria-label="${h(speaker)} 的声线" ${!voices.length ? "disabled" : ""}>${voices.map((v) => option(v.id, v.name + " · " + v.lang, route.voice)).join("") || option("", "暂无声线", "")}</select>
 <label class="filter">${numberField(speaker + " 的语速", route.wpm, 100, 210)}<span>词/分</span></label>${previewControl(
         l.lines.findIndex((x) => x.speaker === speaker),
@@ -181,20 +185,59 @@ function renderControls(l) {
     : `<button class="primary" data-act="generate" ${data.audio.voices.length ? "" : "disabled"}>${icon("studio")}${dirty ? "保存并生成" : ready ? "重新生成" : "生成音频"}</button>`;
   return `<span class="sub">${dirty ? "有未保存的配音设置" : last?.status === "failed" ? "上次生成失败" : ready ? "整课 " + seconds(ready.duration) : "整课 WAV · 字幕 · 角色分轨"}</span><div class="row">${dirty ? btn("save", "保存设置") : last?.status === "failed" ? btn("page", "查看原因", "link", "queue") : ""}${ready ? btn("result", dirty ? "查看已存版本" : "试听成品", "", ready.id, "play") : ""}${label}</div>`;
 }
+// A column is one line in the script. Durations come from the final WAV.
+function tracks(l, roles) {
+  const disabled = data.audio.voices.length ? "" : "disabled";
+  return `<div class="deck">
+  <button type="button" id="playAll" data-act="rehearse" ${disabled}>
+    <span>${icon("play", 24)}</span><b>连播台词</b>
+  </button>
+  <div class="lanes" role="group" aria-label="台词顺序">
+    <div class="tape" style="--turns:${l.lines.length};--voices:${roles.length}">
+      ${roles.map((name, i) => `<strong class="lane tone-${i % 5}" style="grid-row:${i+1}" title="${h(name)}">${h(name)}</strong>`).join("")}
+      ${l.lines.map((c, i) => {
+        const role = roles.indexOf(c.speaker);
+        return `<button type="button" data-act="preview" data-key="${i}" class="clip tone-${role % 5}"
+          style="grid-row:${role+1};grid-column:${i+2}" aria-label="试听第 ${i+1} 句 · ${h(c.speaker)}"
+          title="${h(c.speaker)} · ${h(c.text)}" ${disabled}>${icon("play", 12)}${pad(i+1)}</button>`;
+      }).join("")}
+    </div>
+  </div>
+</div>`;
+}
 function detail(l) {
-  return `<article><div class="section"><div><small>${h(l.edition)} &nbsp; / &nbsp; ${h(l.unit)} &nbsp; · &nbsp; ${l.id} &nbsp; v${l.rev}</small><h2 class="lessonTitle">${h(l.title)} ${tag(kind[l.kind])}</h2></div>${btn("source", "查看原文", "link", l.id)}</div>
+  const roles = speakers(l);
+  const editions = visible().filter((item) => item.title.toLowerCase() === l.title.toLowerCase());
+  return `<section class="record">
+<div class="record-head"><div>
+  <small>${h(l.edition)} &nbsp; / &nbsp; ${h(l.unit)} &nbsp; · &nbsp; ${l.id} &nbsp; v${l.rev}</small>
+  <h1 class="lessonTitle">${h(l.title)}</h1>
+</div>
+${editions.length > 1 ? `<div class="edition-tabs" role="group" aria-label="同名材料">
+  <span>同名材料</span>${editions.map(item => `<button type="button" data-act="choose" data-key="${h(item.id)}" aria-pressed="${l.id === item.id}">${h(item.edition)} · ${h(item.unit)}</button>`).join("")}
+</div>` : tag(kind[l.kind])}
+</div>
+${needs(l) ? "" : tracks(l, roles)}
+</section>
 ${
   needs(l)
-    ? `<div class="pad"><div class="warning">${l.issues.map(h).join("<br>")}</div><pre translate="no">${h(l.source)}</pre>${btn("edit", "校对与补录", "primary", l.id, "edit")}</div>`
-    : `
-<div class="pad">
-<div class="row between"><h2>语音分流</h2><label class="filter">句间停顿 ${numberField("句间停顿", draft(l).gap, 0, 5000, 'id="gap"')} 毫秒</label></div>
+    ? `<article class="pad"><div class="warning">${l.issues.map(h).join("<br>")}</div><pre translate="no">${h(l.source)}</pre><div class="row">${btn("edit", "校对与补录", "primary", l.id, "edit")}${btn("source", "查看原文", "link", l.id)}</div></article>`
+    : `<div class="desk">
+<article class="script">
+<div class="section"><h2>听力台词 <span class="sub">${l.lines.length} 句</span></h2>
+<div class="row">${btn("source", "查看原文", "link", l.id)}${btn("edit", "编辑台词", "link", l.id, "edit")}</div></div>
+<div class="lines">${l.lines.map((c, i) => `<div class="cue tone-${roles.indexOf(c.speaker) % 5}" data-cue="${i}">
+  <small>${pad(i + 1)}</small><strong>${h(c.speaker)}</strong><span lang="en" translate="no">${h(c.text)}</span>${previewControl(i, "试听第 " + (i + 1) + " 句")}
+</div>`).join("")}</div>
+</article>
+<article class="mixer">
+<div class="section"><h2>语音分流</h2><label class="filter">句间停顿 ${numberField("句间停顿", draft(l).gap, 0, 5000, 'id="gap"')} 毫秒</label></div>
 <div id="routing">${roleRows(l)}</div>
-<small id="voiceNote"></small></div>
-<div class="section controls" id="controls">${renderControls(l)}</div>
-<div class="pad"><div class="row between"><h2>听力台词 <span class="sub">${l.lines.length} 句</span></h2>${btn("edit", "编辑台词", "link", l.id, "edit")}</div>
-<div class="lines">${l.lines.map((c, i) => `<div class="cue"><small>${pad(i + 1)}</small><strong>${h(c.speaker)}</strong><span lang="en">${h(c.text)}</span>${previewControl(i, "试听第 " + (i + 1) + " 句")}</div>`).join("")}</div></div>`
-}</article>`;
+<small id="voiceNote"></small>
+<div class="controls" id="controls">${renderControls(l)}</div>
+</article>
+</div>`
+}`;
 }
 function paint() {
   render();

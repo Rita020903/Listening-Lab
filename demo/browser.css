@@ -1,18 +1,3 @@
-:root {
-  --bg: #fffbf2;
-  --side: #fff0c2;
-  --ink: #291745;
-  --dim: #64576d;
-  --line: #e6dfd8;
-  --grape: #462389;
-  --grape-hover: #341569;
-  --soft: #f0eaff;
-  --edge: #cbc1d6;
-  --gold: #ffcd69;
-  --blue: var(--grape);
-  --rounded: "Arial Rounded MT Bold", "Trebuchet MS", "PingFang SC", "Microsoft YaHei", sans-serif;
-}
-
 #demo-loading[hidden],#demo-retry[hidden]{display:none!important}
 #demo-loading{position:fixed;inset:0;z-index:2147483600;display:grid;place-content:center;justify-items:center;padding:24px;background:var(--side);text-align:center;color:var(--ink);font:14px/1.55 system-ui,sans-serif}
 #demo-loading strong{font:700 28px var(--rounded);letter-spacing:-.03em}
@@ -25,10 +10,6 @@
 @keyframes demo-busy{to{background-position:-200% 0}}
 @media(prefers-reduced-motion:reduce){#demo-loading strong::after{animation:none!important}}
 #demo-label{display:inline-block;flex:none;align-self:center;max-width:100%;border-radius:5px;padding:3px 6px;margin:0 6px 0 0;background:#ffffffab;color:var(--grape);font:500 11px/1.45 system-ui,sans-serif}
-aside>#demo-label{align-self:flex-start;margin:0 0 6px 10px}
-@media(max-width:950px){#demo-label{max-width:128px;white-space:normal}aside>#demo-label{margin:5px 6px;align-self:center}}
-@media(max-width:560px){#demo-label{display:block;width:fit-content;margin:4px 6px}header:has(#demo-label){flex-wrap:wrap;height:auto}}
-
 /* Native disclosure in the document flow, separate from application forms. */
 #demo-tour {
   padding: 0;
@@ -112,7 +93,8 @@ aside>#demo-label{align-self:flex-start;margin:0 0 6px 10px}
   white-space: normal;
 }
 #demo-tour button:hover { text-decoration: underline }
-#demo-tour :focus-visible, .demo-spotlight:focus {
+#playAll.demo-spotlight:focus { outline: 2px solid var(--gold); outline-offset: 3px }
+#demo-tour :focus-visible {
   outline: 2px solid var(--grape) !important;
   outline-offset: 3px;
 }
@@ -128,51 +110,8 @@ aside>#demo-label{align-self:flex-start;margin:0 0 6px 10px}
   #demo-tour > summary span:first-child { font-size: 12px }
 }
 /* A control in another workspace view cannot be focused here. */
-body:not(:has(#query)) #demo-tour button { display: none }
+body:not(:has(#playAll:enabled)) #demo-tour button { display: none }
 
-/* The cassette palette identifies the studio; scripts stay on plain paper. */
-h1, .brand, .lessonTitle {
-  font-family: var(--rounded);
-  font-weight: 700;
-  letter-spacing: -.025em;
-}
-h1 { font-size: clamp(24px, 2.3vw, 30px) }
-h2, h3, strong { font-weight: 600 }
-header small { font-weight: 600; letter-spacing: .08em; color: var(--grape) }
-aside { border-color: #edd9ab }
-.brand { color: var(--grape); padding: 0 4px 16px; font-size: 16px; gap: 7px }
-.brand div { white-space: nowrap }
-.brand img { width: 34px }
-.brand small, nav button small { font: 400 11px/1.4 system-ui, sans-serif; letter-spacing: 0 }
-aside > .language-switch {
-  border-radius: 12px;
-  border-color: #e0c987;
-  background: #fff9e9;
-}
-.language-switch button[data-locale] { color: var(--dim); border-radius: 8px }
-.language-switch button[data-locale]:hover { background: #f2e7ce; color: var(--grape) }
-.language-switch button[data-locale][aria-pressed="true"] {
-  background: var(--grape);
-  color: #fff;
-  box-shadow: none;
-}
-.language-switch button:focus-visible { outline-color: var(--grape) }
-nav button {
-  color: #46384d;
-  min-height: 40px;
-  gap: 9px;
-  padding-inline: 10px;
-  border-radius: 12px;
-}
-nav button:hover { background: #ffe398 }
-nav button[aria-current] {
-  color: white;
-  background: var(--grape);
-  font-weight: 600;
-}
-nav button[aria-current] small { color: #fff1ce }
-nav button .tag { color: var(--ink); background: var(--gold); font-weight: 600 }
-.source { border-color: #e0c987 }
 #demo-tour > summary { min-height: 44px }
 #demo-tour li::before {
   background: var(--side);
@@ -184,138 +123,3 @@ nav button .tag { color: var(--ink); background: var(--gold); font-weight: 600 }
   align-self: start;
 }
 #demo-tour button:hover { background: transparent }
-article, .empty, dialog { border-radius: 16px }
-.pool { border-radius: 0 0 16px 16px }
-dialog::backdrop { background: #29174552 }
-button, .button, input, select, textarea { border-radius: 10px }
-button:hover, .button:hover, select:hover { border-color: #9b83bf }
-button:not(.link, .quote), .button { white-space: normal }
-input, select, textarea { border-color: var(--edge); accent-color: var(--grape) }
-.primary {
-  color: #fff;
-  font-weight: 600;
-  min-height: 38px;
-  border-radius: 12px;
-}
-.primary:hover { background: var(--grape-hover); border-color: var(--grape-hover) }
-#heading .primary[data-act="batch"] {
-  color: var(--grape);
-  background: var(--soft);
-  border-color: #d6c9ee;
-}
-#heading .primary[data-act="batch"]:hover { background: #e4d8ff }
-.search input { background: #fdfbf9 }
-.tag { border-radius: 12px; font-weight: 500 }
-.tag:not(.blue, .amber, .border, nav .tag) { background: #f3f0ed }
-.tag.amber, .warning { color: #764113; background: #fff0cf }
-.tag.border { border-color: var(--edge) }
-.pool button, .routing, .cue, .entry, .job { border-bottom-color: #eee9e4 }
-.pool button strong { font-weight: 500; font-size: 14px }
-.pool button[aria-current] strong { font-weight: 600 }
-.pool button[aria-current] .tag:not(.blue, .amber) {
-  color: var(--grape);
-  background: #fff;
-}
-.pool button:focus-visible, nav button:focus-visible {
-  outline-offset: -4px;
-}
-nav button[aria-current]:focus-visible { outline-color: var(--side) }
-.controls {
-  background: #fff7de;
-  border-color: #efdeb8;
-}
-.controls .sub { color: #584362 }
-.controls .primary { box-shadow: 0 2px #df672f }
-.controls .primary:active { box-shadow: none }
-.listen, .cue .listen {
-  color: var(--grape);
-  border-radius: 50%;
-  border: 0;
-  width: 36px;
-  height: 36px;
-  padding: 0;
-}
-.listen { background: var(--side) }
-.cue .listen { background: var(--soft) }
-.listen:hover, .cue .listen:hover { background: var(--gold); color: var(--ink) }
-.listen[aria-pressed="true"], .cue .listen[aria-pressed="true"] {
-  color: #fff;
-  background: var(--grape);
-}
-.listen svg { fill: currentColor }
-#voiceNote:not(:empty) { color: #884517; margin-top: 8px }
-#wave i { background: #d0bfe8 }
-#wave i.played { background: var(--grape) }
-.caption.active { box-shadow: inset 3px 0 var(--grape) }
-audio { accent-color: var(--grape) }
-.routing { grid-template-columns: minmax(82px, 1fr) minmax(110px, 1.45fr) 122px 36px }
-.cue { grid-template-columns: 21px minmax(50px, 13%) minmax(0, 1fr) 36px }
-
-@media (max-width: 1220px) {
-  .routing { grid-template-columns: minmax(66px, 1fr) minmax(100px, 1.5fr) 110px 36px }
-  .brand { font-size: 15px; padding-inline: 1px }
-  .brand img { width: 30px }
-  nav button { gap: 7px; padding-inline: 8px }
-}
-@media (max-width: 1070px) {
-  aside {
-    display: grid;
-    grid-template-columns: 1fr auto auto;
-    align-items: center;
-    gap: 8px 14px;
-    padding: 12px 18px 8px;
-  }
-  aside > .language-switch, aside > #demo-label, .brand { margin: 0; align-self: center }
-  aside > #demo-label { max-width: none }
-  .brand { padding: 0 }
-  nav { grid-column: 1 / -1; gap: 4px; flex-wrap: wrap; overflow: visible }
-  nav button { flex: none; width: auto; padding: 8px 12px }
-  .filter select { height: 36px }
-}
-@media (max-width: 820px) {
-  .routing, .cue { gap: 10px }
-  .listen, .cue .listen { width: 40px; height: 40px }
-  .routing { grid-template-columns: minmax(66px, 1fr) minmax(100px, 1.5fr) 110px 40px }
-  .cue { grid-template-columns: 21px minmax(50px, 13%) minmax(0, 1fr) 40px }
-  .search input, .form input, .form textarea, dialog textarea { font-size: 16px }
-  .section .link, .filters .link { min-height: 34px }
-}
-@media (max-width: 600px) {
-  aside { padding: 10px 12px; gap: 6px 8px }
-  .brand div { display: block }
-  .brand small { display: none }
-  .brand img { width: 30px }
-  aside > #demo-label { max-width: 100px; text-align: center }
-  nav { gap: 3px; justify-content: space-between }
-  nav button { font-size: 12px; padding-inline: 7px; min-height: 38px }
-  nav button svg { display: none }
-  .routing { grid-template-columns: minmax(0, 1fr) 103px 40px; gap: 7px }
-  .routing > span { grid-column: 1 / -1 }
-  .routing select, .filter input[type="number"] { height: 38px }
-  .cue { grid-template-columns: minmax(54px, 20%) minmax(0, 1fr) 40px; gap: 8px }
-  .cue small { display: none }
-  .controls .row > button { flex: 1 1 auto }
-  #heading > .row { gap: 7px }
-  #heading button { padding-inline: 10px }
-  .filters { gap: 9px 12px }
-  .filters .filter { flex-direction: column; align-items: start; gap: 4px }
-  .filters .link { align-self: end }
-}
-/* Keep the voice locale readable even when the rate field needs its own row. */
-@media (max-width: 404px) {
-  .routing { grid-template-columns: minmax(0,1fr) auto 40px }
-  .routing > span { grid-column: 1; overflow-wrap: anywhere }
-  .routing label { grid-column: 2 / -1; grid-row: 1; justify-self: end }
-  .routing select { grid-row: 2; grid-column: 1 / 3; width: 100% }
-  .routing .listen { grid-row: 2; grid-column: 3 }
-}
-@media (max-width: 485px) {
-  nav { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)) }
-  nav button { grid-column: span 2; justify-content: center; padding: 6px 3px }
-  nav button:nth-last-child(-n+2) { grid-column: span 3 }
-}
-@media (max-width: 365px) {
-  aside { grid-template-columns: 1fr auto }
-  aside > #demo-label { grid-row: 2; grid-column: 1 / -1; max-width: none }
-  .filters .filter select { max-width: 130px }
-}

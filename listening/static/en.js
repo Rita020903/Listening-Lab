@@ -1,6 +1,10 @@
 // English display strings. Keep the original data and form values for the API.
 window.PortfolioEnglish = {
   labels: {
+    "搜索与筛选": "Find lessons",
+    "连播台词": "Play all",
+    "停止播放": "Stop",
+    "台词顺序": "Speaking order",
     "正在加载浏览器语音引擎，请稍候。": "Loading the browser speech engine…",
     "语音合成失败，请缩短台词或更换声线。": "Speech generation failed. Try a shorter line or another voice.",
     "未能加载浏览器语音引擎，请检查网络后重试。": "The browser could not load the speech engine. Check your connection and retry.",
@@ -403,6 +407,7 @@ window.PortfolioEnglish = {
     [/按行顺序朗读。最多.+/, 'Up to 60 lines and 10 speakers, read in order. Existing speakers keep their voices. New speakers are assigned one automatically.'],
     [/提取 (\d+) 条，新增 (\d+) 条，重复 (\d+) 条/g,'$1 extracted, $2 added, $3 duplicates'],
     [/最近 0 个任务 · 按提交时间倒序/,"Newest first"],
+    [/^试听 (.+) 的声线$/, "Preview $1’s voice"],
     [/试听第 (\d+) 句/,'Preview line $1'],
     [/(\d+) 句/g,(_,n)=>n+(n==='1'?' line':' lines')],
     [/(\d+) 课待复核/,'$1 to review'],

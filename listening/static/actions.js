@@ -5,6 +5,7 @@ let noticeTimer,
   player = null,
   sourceUrl = "",
   playNo = 0,
+  previewTimer,
   viewSeq = 0,
   jobSeq = 0;
 function toast(message) {
@@ -68,17 +69,15 @@ async function poll() {
   if (seq !== jobSeq) return;
   data.jobs = jobs;
   if (page === "queue") $("#view").innerHTML = queue();
-  if (page === "studio" && selected) {
-    const y = $(".pool").scrollTop;
-    if (filters.state) drawList();
-    else {
-      for (const node of $$("#pool button[data-key]")) {
-        const l = byId(node.dataset.key);
-        if (l && !drafts.has(l.id)) node.querySelector(".tag").textContent = states[stateOf(l)];
-      }
+  if (page === "studio") {
+    if (filters.state && !visible().some(l => l.id === selected)) {
+      stopPreview();
+      drawList();
+      voiceNote();
+    } else {
+      drawOptions();
       if ($("#controls")) $("#controls").innerHTML = renderControls(byId(selected));
     }
-    $(".pool").scrollTop = y;
   }
   schedule();
 }
@@ -149,7 +148,7 @@ function remember() {
   if (dirty) drafts.set(l.id, d);
   else drafts.delete(l.id);
   $("#controls").innerHTML = renderControls(l);
-  $("#pool [aria-current] .tag").textContent = dirty ? "未保存" : states[stateOf(l)];
+  drawOptions();
   voiceNote();
 }
 async function saveLesson(l, edited) {
@@ -185,50 +184,81 @@ async function saveLesson(l, edited) {
     panel.close();
     openLesson(l.id);
   } else {
-    const y = $(".pool").scrollTop;
+    stopPreview();
     paint();
-    $(".pool").scrollTop = y;
   }
   return updated;
 }
+// A preview never creates a render job. Stop invalidates outstanding speech
+// requests as well as the timer between lines, including on edition changes.
 function stopPreview() {
-  playNo++;
+  ++playNo;
+  clearTimeout(previewTimer);
   if (player) {
+    player.onended = player.onerror = null;
     player.pause();
     player = null;
   }
   if (sourceUrl) URL.revokeObjectURL(sourceUrl);
   sourceUrl = "";
-  $$(".listen[aria-pressed]").forEach((b) => {
+  $$(".cue.active, .clip.active").forEach(el => el.classList.remove("active"));
+  $$('[data-act="preview"][aria-pressed]').forEach(b => {
     b.removeAttribute("aria-pressed");
-    b.innerHTML = icon("play", 15);
+    if (b.classList.contains("listen")) b.innerHTML = icon("play", 15);
+    else if (b.classList.contains("clip")) b.innerHTML = icon("play", 12) + pad(+b.dataset.key + 1);
   });
+  const intro = $('#playAll[aria-pressed]');
+  if (intro) {
+    intro.removeAttribute("aria-pressed");
+    intro.innerHTML = `<span>${icon("play", 24)}</span><b>连播台词</b>`;
+  }
 }
 async function preview(b) {
   const active = b.hasAttribute("aria-pressed");
   stopPreview();
   if (active) return;
-  const num = playNo,
-    l = byId(selected),
-    c = l.lines[+b.dataset.key],
-    r = draft(l).routes[c.speaker];
+  const num = playNo, l = byId(selected), settings = draft(l);
+  const all = b.id === "playAll";
+  const invalid = $$("#routing input, #gap").find(input => !input.checkValidity());
+  if (invalid) return invalid.reportValidity();
   b.setAttribute("aria-pressed", "true");
-  b.innerHTML = icon("stop", 15);
-  try {
-    const blob = await request("preview", { voice: r.voice, wpm: +r.wpm, text: c.text }, true);
+  if (all) b.innerHTML = `<span>${icon("stop", 24)}</span><b>停止播放</b>`;
+  else if (b.classList.contains("listen")) b.innerHTML = icon("stop", 15);
+  else if (b.classList.contains("clip")) b.innerHTML = icon("stop", 12) + pad(+b.dataset.key + 1);
+  const audio = player = new Audio();
+  function failure(err) {
     if (playNo !== num) return;
-    sourceUrl = URL.createObjectURL(blob);
-    player = new Audio(sourceUrl);
-    player.onended = () => {
-      if (playNo === num) stopPreview();
-    };
-    await player.play();
-  } catch (e) {
-    if (playNo === num) {
-      stopPreview();
-      throw e;
-    }
+    stopPreview();
+    toast(err.message || "语音合成失败，请缩短台词或更换声线。");
   }
+  async function playLine(i) {
+    if (playNo !== num) return;
+    const cue = l.lines[i], route = settings.routes[cue.speaker];
+    const blob = await request("preview", {voice:route.voice, wpm:+route.wpm, text:cue.text}, true);
+    if (playNo !== num) return;
+    if (sourceUrl) URL.revokeObjectURL(sourceUrl);
+    sourceUrl = URL.createObjectURL(blob);
+    audio.src = sourceUrl;
+    const clip = $(`.clip[data-key="${i}"]`), line = $(`[data-cue="${i}"]`);
+    if (!clip || !line) return stopPreview();
+    clip.classList.add("active");
+    line.classList.add("active");
+    const scroll = $(".lanes");
+    if (clip.offsetLeft + clip.offsetWidth > scroll.scrollLeft + scroll.clientWidth ||
+        clip.offsetLeft < scroll.scrollLeft + $(".lane").offsetWidth) {
+      scroll.scrollLeft = clip.offsetLeft - $(".lane").offsetWidth - 8;
+    }
+    audio.onerror = failure;
+    audio.onended = () => {
+      if (playNo !== num) return;
+      line.classList.remove("active");
+      clip.classList.remove("active");
+      if (!all || i + 1 >= l.lines.length) return stopPreview();
+      previewTimer = setTimeout(() => playLine(i + 1).catch(failure), Number(settings.gap));
+    };
+    await audio.play();
+  }
+  await playLine(all ? 0 : Number(b.dataset.key)).catch(failure);
 }
 function batch() {
   const all = page === "studio" ? visible() : data.lessons;
@@ -397,6 +427,12 @@ document.addEventListener("input", (e) => {
 });
 document.addEventListener("change", (e) => {
   const el = e.target;
+  if (el.id === "pool") {
+    stopPreview();
+    selected = el.value;
+    drawList();
+    voiceNote();
+  }
   if (el.dataset.filter) {
     filters[el.dataset.filter] = el.value;
     stopPreview();
@@ -423,21 +459,29 @@ async function handle(b) {
       return switchPage(id);
     case "close":
       return panel.close();
+    case "filters":
+      filtersOpen = !filtersOpen;
+      b.setAttribute("aria-expanded", String(filtersOpen));
+      $("#finder").hidden = !filtersOpen;
+      if (filtersOpen) $("#query").focus();
+      return;
     case "choose": {
       stopPreview();
       selected = id;
       drawList();
       voiceNote();
-      if (matchMedia("(max-width:820px)").matches) $("#detail").scrollIntoView({ block: "start" });
+      $('.edition-tabs [aria-pressed="true"]')?.focus({preventScroll:true});
       return;
     }
     case "open":
       return openLesson(id);
     case "reset":
+      stopPreview();
       filters = defaults();
       return paint();
     case "refresh":
       return reload();
+    case "rehearse":
     case "preview":
       return preview(b);
     case "source":
