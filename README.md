@@ -12,6 +12,12 @@ Direct a textbook dialogue in your browser. Extract a script, cast the voices an
 
 [Input layouts](docs/extraction.md) · [Speech setup](docs/voices.md) · [HTTP example](docs/api.md)
 
+## Would you hear the birds?
+
+In **Import**, load **Monologue review sample** and choose **Preview extraction**. A previous rule skipped “Listen to the birds.” as a direction. Now the editor holds the recording for review. Choose **Import lessons → Review and complete → Restore as speech**. Check the three lines, confirm and save the script. Generate audio and check that the second caption contains the restored sentence. Revise one line and generate again to compare both recordings.
+
+[Eight focused checks](tests/test_boundaries.py) cover narration, repeated lines, classroom directions and questions. Run `python3 -m unittest tests.test_boundaries -v`. [Pipeline checks](tests/test_pipeline.py) verify that earlier subtitles keep their original wording. The rules cover marked English text and still need an editor for ambiguous speech.
+
 ## My starting point
 
 I used Coze to build a workflow that took material from multiple textbook editions as input. The original configuration is unavailable, including how it handled audio. For this independent rebuild, I designed the extraction rules, speaker assignments and speech generation around a question an editor can answer before pressing play. Which lines should students actually hear?

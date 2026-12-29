@@ -146,6 +146,9 @@ _NOISE = re.compile(
     r"listen (?:and|to|for|again)\b|\d+[.)、]\s*|[A-D][.)、]\s*)",
     re.I,
 )
+_IMPERATIVE = re.compile(r"^listen (?:and|to|for|again)\b", re.I)
+# In scripted dialogue a named turn can begin like answer choice "A.".
+_INITIAL_TURN = re.compile(r"^[A-D]\.\s+[A-Z][a-zA-Z'’-]{1,32}\s*(?:[:|]|[-–—]\s)")
 _SPOKEN = re.compile(r"^(.{1,80}?)(?:\s*[:|]\s*|\s+[-–—]\s+)(.*)$")
 _SPEAKER = re.compile(r"[A-Za-z][A-Za-z0-9 '.’-]{0,39}")
 _BAD = set("[]{}<>\\")
@@ -216,7 +219,7 @@ def _key(value):
 
 
 def _section(unit, title, section, start):
-    lines, issues, ignored = [], [], []
+    lines, issues, ignored, review_lines = [], [], [], []
     mode = None
     seen = False
     for offset, original in enumerate(section[1:], start + 1):
@@ -232,7 +235,18 @@ def _section(unit, title, section, start):
             continue
         if _END.match(marker):
             mode = None
-        if not mode or _NOISE.match(marker):
+        if mode == "solo" and _IMPERATIVE.match(text):
+            # Keep ambiguous speech recoverable at its original position. A
+            # teacher direction should never be inserted into the audio by default.
+            try:
+                candidate = _line({"speaker": "Narrator", "text": text}, offset)
+            except ValueError as exc:
+                issues.append(str(exc))
+            else:
+                review_lines.append(dict(number=offset, position=len(lines), **candidate))
+                issues.append(f"第 {offset} 行可能是独白或课堂指令，请在校对时决定是否朗读。")
+            continue
+        if not mode or (_NOISE.match(marker) and not _INITIAL_TURN.match(text)):
             ignored.append(original.strip())
             continue
         spoken = _SPOKEN.fullmatch(text)
@@ -267,6 +281,7 @@ def _section(unit, title, section, start):
         kind=classify(lines),
         issues=issues,
         ignored=ignored,
+        review_lines=review_lines,
     )
 
 

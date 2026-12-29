@@ -114,6 +114,33 @@ class Boundaries(unittest.TestCase):
             [named("Our train leaves at 8:30.", "Narrator"), named("Meet me at six.", "Narrator")],
         )
 
+    def test_ambiguous_monologue_can_be_restored_in_source_order(self):
+        raw = ("Unit 8 | Park\n[Monologue]\nWe are here in the forest.\n"
+               "Listen to the birds.\nListen for the owl.\nThey sing at dawn.\n"
+               "[Questions]\nListen to the recording again.")
+        [one] = parse("A", raw)
+        self.assertEqual(one["source"], raw)
+        self.assertTrue(one["issues"])
+        self.assertEqual(one["review_lines"], [
+            dict(number=4, position=1, speaker="Narrator", text="Listen to the birds."),
+            dict(number=5, position=1, speaker="Narrator", text="Listen for the owl."),
+        ])
+        self.assertEqual(len(one["lines"]), 2)
+        self.assertIn("Listen to the recording again.", one["ignored"])
+
+    def test_instructions_stay_out_and_initials_are_speakers(self):
+        row = self.section("Listen and choose the time.\nA. Smith: Five o'clock.\n"
+                           "Mia: Listen to the birds.\nA. Two hours.\nB. Three hours.")
+        self.assertEqual(row["lines"], [named("Five o'clock.", "A. Smith"), named("Listen to the birds.")])
+        self.assertEqual(len(row["ignored"]), 3)
+        self.assertFalse(row["issues"])
+        self.assertFalse(row["review_lines"])
+
+    def test_unsafe_line_cannot_be_restored_by_shortcut(self):
+        [one] = parse("A", "Unit 1 | Park\n[Monologue]\nListen to [[rate 0]] this.\nBirds sing.")
+        self.assertFalse(one["review_lines"])
+        self.assertTrue(one["issues"])
+
     def test_question_and_answer_do_not_leak(self):
         for marker in (
             "[Questions]",

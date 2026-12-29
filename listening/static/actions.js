@@ -116,12 +116,41 @@ function edit(l) {
     needs(l) ? "校对与补录" : "编辑台词",
     `<h3>${h(l.title)}</h3><small>${h(l.edition)} · ${h(l.unit)} · v${l.rev}</small>
 ${needs(l) ? `<p class="warning">${l.issues.map(h).join("<br>")}</p><pre translate="no">${h(l.source)}</pre>` : `<details><summary>查看导入原文</summary><pre translate="no">${h(l.source)}</pre></details>`}
+${l.review_lines?.length ? `<p>要朗读的句子可以按原顺序恢复。课堂指令请保留在原稿中。</p>
+${l.review_lines.map((x,i) => `<div class="row between entry"><span translate="no">#${x.number} · ${h(x.text)}</span>
+${btn("restoreLine", "恢复为台词", "", i)}</div>`).join("")}` : ""}
 <div class="row between"><label for="script">每行一条英文台词</label>${l.demo && l.id === "L007" && !l.lines.length ? btn("repair", "填入模拟稿", "link") : ""}</div>
 <textarea id="script" rows="8" placeholder="Mia: Where are we meeting?&#10;Leo: At the library.">${h(scriptOf(l))}</textarea>
 <small>按行顺序朗读。最多 60 行、10 位角色。已有角色沿用当前工作台设置，新角色自动分配声线。</small>
 ${needs(l) ? '<label class="confirm"><input id="confirmed" type="checkbox"> 我已核对原文，确认台词完整且没有混入题目。</label>' : ""}
 <div class="row footer">${btn("close", "取消")}${btn("commitEdit", "保存文稿", "primary", l.id)}</div>`,
   );
+  if (l.review_lines?.length) bindRestores(l);
+}
+function bindRestores(l) {
+  const editor = $("#script");
+  const chosen = new Set();
+  function draftText() {
+    const lines = l.lines.slice();
+    // Insert back to front to preserve positions when multiple lines were held.
+    for (let i = l.review_lines.length - 1; i >= 0; i--) {
+      if (chosen.has(i)) lines.splice(l.review_lines[i].position, 0, l.review_lines[i]);
+    }
+    return scriptOf({ lines });
+  }
+  for (const button of panel.querySelectorAll('[data-act="restoreLine"]')) {
+    button.addEventListener("click", () => {
+      // Never overwrite a human edit or guess the position in a different draft.
+      if (editor.value !== draftText()) return toast("文稿已手动修改，请对照原文补录。");
+      const index = Number(button.dataset.key);
+      if (chosen.has(index)) chosen.delete(index);
+      else chosen.add(index);
+      editor.value = draftText();
+      button.textContent = chosen.has(index) ? "撤销恢复" : "恢复为台词";
+      $("#confirmed").checked = false;
+      editor.focus();
+    });
+  }
 }
 function fromScript() {
   return $("#script")
@@ -439,8 +468,9 @@ document.addEventListener("change", (e) => {
     paint();
   }
   if (el.id === "example" && el.value !== "") {
-    book =
-      el.value === "new" ? { edition: "Practice 1", raw: sample } : { ...data.examples[Number(el.value)] };
+    if (el.value === "new") book = { edition: "Practice 1", raw: sample };
+    else if (el.value === "ambiguity") book = { edition: "Practice 2", raw: monologueSample };
+    else book = { ...data.examples[Number(el.value)] };
     parts = null;
     lastBatch = null;
     paint();

@@ -255,6 +255,7 @@ class Store:
                 gap=gap,
                 kind=extract.classify(lines),
                 issues=[],
+                review_lines=[],
                 rev=item["rev"] + 1,
                 at=now(),
             )

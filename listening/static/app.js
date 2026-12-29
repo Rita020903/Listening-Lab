@@ -65,6 +65,13 @@ Leo: The room will open at half past twelve.
 [Questions]
 1. When will the room open?
 Answer: Half past twelve.`;
+const monologueSample = `Unit 8 | Park
+[Monologue]
+We are here in the forest.
+Listen to the birds.
+They sing at dawn.
+[Questions]
+Which animals did you hear?`;
 const repair = `Eli: Have you seen my blue notebook?
 Rae: I found it on the bench outside the art room.
 Eli: Thank you. I'll put it in my bag now.`;
@@ -258,7 +265,7 @@ function historyList(b) {
 }
 function ingestion() {
   return `<div class="importGrid"><article>
-<div class="section"><h2>教材原稿</h2><select id="example" aria-label="载入教材示例"><option value="">载入示例…</option>${option("new", "新课模板")}${data.examples.map((x, i) => option(i, x.edition)).join("")}</select></div>
+<div class="section"><h2>教材原稿</h2><select id="example" aria-label="载入教材示例"><option value="">载入示例…</option>${option("new", "新课模板")}${option("ambiguity", "独白复核示例")}${data.examples.map((x, i) => option(i, x.edition)).join("")}</select></div>
 <div class="pad form">
 <label>教材版本<input id="edition" maxlength="64" value="${h(book.edition)}" placeholder="为这批教材命名"></label>
 <label>教材正文<textarea id="raw" maxlength="120000" rows="14" spellcheck="false">${h(book.raw)}</textarea></label>
@@ -269,8 +276,12 @@ function ingestion() {
 <article><div class="section"><h2>导入记录</h2><small>最近 ${data.batches.length} 批</small></div><div class="pad">${data.batches.map(historyList).join("") || "<small>还没有导入记录</small>"}</div></article></div></div>`;
 }
 function previewMarkup() {
-  if (lastBatch)
-    return `<div class="pad"><p>已入库 ${lastBatch.added.length} 课，跳过 ${lastBatch.duplicates} 条重复。</p>${btn("open", "前往配音工作台", "primary", lastBatch.added[0] || "")}</div>`;
+  if (lastBatch) {
+    const pending = lastBatch.added.map(byId).filter(l => l && needs(l));
+    return `<div class="pad"><p>已入库 ${lastBatch.added.length} 课，跳过 ${lastBatch.duplicates} 条重复。</p>
+    ${pending.map(l => `<div class="row between entry"><strong>${h(l.title)}</strong>${btn("edit", "校对与补录", "primary", l.id, "edit")}</div>`).join("")}
+    ${btn("open", "前往配音工作台", pending.length ? "link" : "primary", lastBatch.added[0] || "")}</div>`;
+  }
   if (!parts)
     return `<div class="pad"><h3>先试一篇新课</h3><p>左侧已填入新课模板。点击预览，检查将被朗读的台词和跳过的行，再决定是否入库。</p><p class="sub">内置的三版模拟教材默认已入库。重新提取相同内容会标记为重复。</p></div>`;
   const count = parts.filter((x) => x.label !== "duplicate").length;
@@ -281,7 +292,10 @@ ${parts
       p,
       i,
     ) => `<details ${!i ? "open" : ""}><summary>${h(p.unit)} · ${h(p.title)} &nbsp; ${tag(labels[p.label], ["check", "conflict"].includes(p.label) ? "amber" : "")}</summary><p class="sub">${kind[p.kind]} · ${p.lines.length} 句 · 跳过 ${p.ignored.length} 行</p>
-${p.issues.length ? `<p>${p.issues.map(h).join(" ")}</p>` : ""}${p.label === "conflict" ? "<p>保留两份文稿，校对确认后可生成。</p>" : ""}${p.lines.map((x) => `<p><strong>${h(x.speaker)}</strong> &nbsp; ${h(x.text)}</p>`).join("")}
+${p.issues.length ? `<p>${p.issues.map(h).join(" ")}</p>` : ""}${p.label === "conflict" ? "<p>保留两份文稿，校对确认后可生成。</p>" : ""}
+${p.review_lines?.length ? `<div class="warning">入库后可逐句恢复，确认前不会生成音频。
+  ${p.review_lines.map(x => `<p translate="no">#${x.number} · ${h(x.text)}</p>`).join("")}</div>` : ""}
+${p.lines.map((x) => `<p><strong>${h(x.speaker)}</strong> &nbsp; ${h(x.text)}</p>`).join("")}
 ${p.ignored.length ? `<small>已跳过</small><pre translate="no">${p.ignored.map(h).join("\n")}</pre>` : ""}</details>`,
   )
   .join("")}</div>`;

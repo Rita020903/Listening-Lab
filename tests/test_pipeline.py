@@ -152,6 +152,35 @@ class PipelineTests(unittest.TestCase):
         with self.assertRaises(OSError):
             store.Store(self.folder)
 
+    def test_monologue_recovery_and_revised_caption_snapshots(self):
+        source = {"edition": "A", "raw": "Unit 8 | Park\n[Monologue]\nWe are here in the forest.\n"
+                  "Listen to the birds.\nThey sing at dawn."}
+        preview = self.library.preview(source)["parts"][0]
+        self.assertEqual(preview["label"], "check")
+        self.library.ingest(source)
+        [lesson] = self.library.view()["lessons"]
+        with self.assertRaises(ValueError):
+            self.enqueue(lesson)
+        with self.assertRaises(ValueError):
+            self.library.save(lesson)
+        line = lesson["review_lines"][0]
+        fixed = list(lesson["lines"])
+        fixed.insert(line["position"], {"speaker": line["speaker"], "text": line["text"]})
+        saved = self.library.save({**lesson, "lines": fixed, "confirmed": True})
+        self.assertEqual(saved["source"], source["raw"])
+        self.assertFalse(saved["review_lines"])
+        self.assertEqual(len(saved["lines"]), 3)
+        first = self.enqueue(saved)[0]
+        self.wait_for(first)
+        fixed[1] = {"speaker": "Narrator", "text": "Listen to the geese."}
+        revised = self.library.save({**saved, "lines": fixed})
+        second = self.enqueue(revised)[0]
+        self.wait_for(second)
+        for job, revision, word in ((first, 2, "birds"), (second, 3, "geese")):
+            self.assertEqual(self.manifest(job)["rev"], revision)
+            self.assertIn("Listen to the " + word + ".", self.asset(job, "captions.srt").read_text())
+        self.assertEqual(self.library.ingest(source)["duplicates"], 1)
+
     def test_same_position_changed_body_requires_confirmation(self):
         first = self.import_lesson()
         altered = DIALOGUE.replace("Sure.", "Tomorrow?")

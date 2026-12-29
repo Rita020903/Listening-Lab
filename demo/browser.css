@@ -110,7 +110,7 @@
   #demo-tour > summary span:first-child { font-size: 12px }
 }
 /* A control in another workspace view cannot be focused here. */
-body:not(:has(#playAll:enabled)) #demo-tour button { display: none }
+body:not(:has(#playAll:enabled)) #demo-tour .tour-locate { display: none }
 
 #demo-tour > summary { min-height: 44px }
 #demo-tour li::before {
@@ -123,3 +123,18 @@ body:not(:has(#playAll:enabled)) #demo-tour button { display: none }
   align-self: start;
 }
 #demo-tour button:hover { background: transparent }
+
+/* Small screens lead with one action. The complete guide stays available. */
+#demo-tour .tour-nav { display: none }
+@media (max-width: 760px) {
+  #demo-tour { margin-bottom: 12px }
+  #demo-tour .tour-nav {
+    display: flex; align-items: center; flex-wrap: wrap;
+    justify-content: space-between; gap: 4px; padding: 0 12px 6px;
+  }
+  #demo-tour .tour-nav button { display: inline-block; padding: 4px }
+  #demo-tour ol { padding-bottom: 4px }
+  #demo-tour:not(.tour-all) li:not(.tour-current) { display: none }
+  #demo-tour:not(.tour-all) li::before { content: attr(data-guide-number) }
+  #demo-tour.tour-all .tour-advance { display: none }
+}
