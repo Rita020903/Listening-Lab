@@ -2,7 +2,11 @@
 
 **[Live demo](https://rita020903.github.io/Listening-Lab/?lang=en)** · [60-second tour](https://rita020903.github.io/Listening-Lab/?lang=en&tour=1) · [中文](README.zh-CN.md) · [Portfolio](https://rita020903.github.io/Rita020903/) · [Download source](https://github.com/Rita020903/Listening-Lab/archive/refs/heads/main.zip)
 
-**Two textbooks both have a lesson called *At the library*. Which recording belongs to which class?** Compare the scripts in Harbor 7 and Meadow 7, then check what happens when an exercise has questions but no dialogue.
+Turn textbook dialogues into listening exercises. Extract scripts by edition, assign a voice to each speaker, preview individual lines and export audio with subtitles.
+
+[![Listening Lab shows two editions of At the library. The Harbor 7 script assigns different voices to Mia and Leo and offers a play button for each line.](docs/screenshots/demo-en.jpg)](https://rita020903.github.io/Listening-Lab/?lang=en)
+
+**Which recording belongs to which class?** Open *At the library* in Harbor 7, then in Meadow 7. The two sample lessons share a title. Listen to the first line of each to hear how the scripts differ.
 
 > The demo runs Python and SQLite in your browser using Pyodide. Reloading resets the sample workspace. Preview voices and export WAV, subtitles or ZIP in this tab. The first synthesis loads [meSpeak 2.0.2](https://www.npmjs.com/package/mespeak/v/2.0.2) (GPL) and English voices from jsDelivr. Text stays in the browser. The local app supports system voices and a persistent library.
 

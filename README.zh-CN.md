@@ -2,7 +2,11 @@
 
 **[在线体验](https://rita020903.github.io/Listening-Lab/?lang=zh)** · [一分钟导览](https://rita020903.github.io/Listening-Lab/?lang=zh&tour=1) · [English](README.md) · [个人作品集](https://rita020903.github.io/Rita020903/?lang=zh) · [下载源码](https://github.com/Rita020903/Listening-Lab/archive/refs/heads/main.zip)
 
-**两版教材都有一课叫 *At the library*。给学生放的是哪一版？** 对比 Harbor 7 和 Meadow 7，再看看只有练习题、没有听力稿的片段会怎样处理。
+从不同版本的教材中提取听力稿，为每个角色分配声线。编辑可以逐句试听，再导出整课音频、字幕和角色分轨。
+
+[![Listening Lab 配音工作台列出两版同名课文。Harbor 7 的 Mia 和 Leo 分别使用不同声线，五句台词都可以单独试听。](docs/screenshots/demo-zh-CN.jpg)](https://rita020903.github.io/Listening-Lab/?lang=zh)
+
+**两版教材都有一课叫 *At the library*，怎样确认录音对应哪一版？** 分别打开 Harbor 7 和 Meadow 7 的模拟课文，试听第一句，比较两版的角色和台词。
 
 > 在线版通过 Pyodide 在浏览器里运行 Python 和 SQLite。刷新页面会重置示例工作区。在线版可以试听、导出 WAV、字幕和 ZIP。首次合成会从 jsDelivr 加载 [meSpeak 2.0.2](https://www.npmjs.com/package/mespeak/v/2.0.2)（GPL）和英语声线，台词留在浏览器中。使用系统声线或长期保存教材库请运行本机版。
 
