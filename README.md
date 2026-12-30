@@ -8,6 +8,10 @@ Direct a textbook dialogue in your browser. Extract a script, cast the voices an
 
 [Compare the two tracks](https://rita020903.github.io/Listening-Lab/docs/study.html?lang=en#H05) · [Find a missing exchange](https://rita020903.github.io/Listening-Lab/docs/study.html?lang=en&result=missed#O06) · [Study and reproduction](docs/model-evaluation.md)
 
+[**Fix L04 and generate both takes**](https://rita020903.github.io/Listening-Lab/?lang=en&case=H05) · [Editor evaluation](docs/product-evaluation.md) · [Reproduce offline](evaluate_product.py)
+
+**What should wait for an editor?** On 36 synthetic pages, the revised import rules reduced incorrectly cleared scripts from 5 to 0. Four errors were repaired automatically. Two more pages needed review, including one previously correct script. Run `python3 -B evaluate_product.py` to inspect this trade-off separately from Qwen.
+
 [![Five numbered lines on Mia and Leo’s tracks for At the library, with the script and voice controls below.](docs/screenshots/demo-en.jpg)](https://rita020903.github.io/Listening-Lab/?lang=en)
 
 **Try it with *At the library*.** Choose **Play all** to hear Mia and Leo in Harbor 7. Select a numbered clip to replay one line. Switch to **Meadow 7** to hear how the same title leads to a different conversation.

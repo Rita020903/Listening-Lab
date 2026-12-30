@@ -70,6 +70,8 @@ Finn is holding the string.
 
 ## 可能是指令，也可能是台词
 
+`[Monologue]` 里的 `Remember: bring your coat.` 这类句子由 Narrator 读完整句。疑似人名的前缀（例如 `Mia: We meet at dawn.`）会保留整句并要求校对。确认属于角色名时，编辑为 `Mia: We meet at dawn.`，去掉草稿自动添加的 `Narrator:` 前缀。明确的角色对话建议放入 `[Listening]`。
+
 `[Monologue]` 内无角色名、以 Listen to、Listen for、Listen again 或 Listen and 开始的句子会列为待复核。预览保留原文行号和插入位置。入库后在校对页点「恢复为台词」可把句子放回原顺序，点「撤销恢复」可移出。若已经手动改稿，请对照原文自行插入，避免覆盖编辑。明确标注 `Narrator: Listen to the birds.` 的台词会直接保留，题目区和以 `Directions:` 开头的课堂指令仍会跳过。
 
 复核后录音使用确认的文稿版本。新旧音频和字幕保留各自的台词与时间轴。[专项检查](../tests/test_boundaries.py)可重放相关情况。

@@ -218,6 +218,29 @@ def _key(value):
     return " ".join(unicodedata.normalize("NFKC", value).split())
 
 
+_NARRATORS = {"narrator", "voiceover", "voice-over"}
+# Common introductions to spoken clauses. A bare name-like prefix (e.g.
+# "Mia:" or "Food:") is ambiguous in an explicitly single-speaker section.
+_INTRO = {"remember", "first", "next", "then", "finally", "example", "warning", "today"}
+
+
+def _solo_turn(text, spoken, offset, issues):
+    if not spoken:
+        return "Narrator", text
+    label, phrase = spoken.groups()
+    if label.casefold() in _NARRATORS:
+        return label, phrase
+    if label[-1].isdigit() and re.match(r":\d", text[spoken.end(1):]):
+        return "Narrator", text
+    # Preserve all words and punctuation of prose. Leave a potential explicit
+    # label intact in the editor until a human confirms how to read the line.
+    if label.casefold() not in _INTRO and (
+        len(label.split()) == 1 or label.istitle() or "|" in text
+    ):
+        issues.append(f"第 {offset} 行独白中疑似有角色名，请核对原句或改成角色台词。")
+    return "Narrator", text
+
+
 def _section(unit, title, section, start):
     lines, issues, ignored, review_lines = [], [], [], []
     mode = None
@@ -250,13 +273,10 @@ def _section(unit, title, section, start):
             ignored.append(original.strip())
             continue
         spoken = _SPOKEN.fullmatch(text)
-        if mode == "solo" and spoken and re.match(r"^\d", spoken[2]) and spoken[1][-1].isdigit():
-            # A clock time in an unlabelled monologue is not a speaker delimiter.
-            spoken = None
-        if spoken:
+        if mode == "solo":
+            name, phrase = _solo_turn(text, spoken, offset, issues)
+        elif spoken:
             name, phrase = spoken.groups()
-        elif mode == "solo":
-            name, phrase = "Narrator", text
         else:
             issues.append(f"第 {offset} 行缺少角色或分隔符，请核对原文并补录。")
             continue

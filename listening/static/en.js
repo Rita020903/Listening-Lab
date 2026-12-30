@@ -1,6 +1,7 @@
 // English display strings. Keep the original data and form values for the API.
 window.PortfolioEnglish = {
   labels: {
+    "行独白中疑似有角色名，请核对原句或改成角色台词。": "may contain a speaker label in a monologue. Check the sentence or assign the speaker.",
     "独白复核示例": "Monologue review sample",
     "入库后可逐句恢复，确认前不会生成音频。": "Restore individual lines after import. Audio is on hold until you confirm the script.",
     "要朗读的句子可以按原顺序恢复。课堂指令请保留在原稿中。": "Restore spoken lines in their original order. Leave classroom directions in the source.",

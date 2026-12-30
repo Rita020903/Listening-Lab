@@ -150,3 +150,25 @@ body:not(:has(#playAll:enabled)) #demo-tour .tour-locate { display: none }
   text-underline-offset: 3px;
 }
 #study-link:hover { text-decoration: underline }
+.repair-focus main > :not(#repair-h05), .repair-focus #nav {display:none}
+#repair-h05 {background:white; border:1px solid var(--edge); border-radius:16px; margin:0 auto 16px}
+.repair-focus #repair-h05 {max-width:800px}
+#repair-h05 summary {padding:14px 20px; font-weight:650; color:var(--grape); cursor:pointer}
+.repair-focus #repair-h05 summary {list-style:none; pointer-events:none}
+.repair-content {padding:0 20px 18px; display:grid; gap:12px}
+.repair-content h2 {font:700 24px/1.3 var(--rounded)}
+.repair-content p {color:var(--dim)}
+.repair-content .repair-script p {padding:6px 10px}
+.repair-content .repair-script small {display:inline; margin-right:8px}
+.repair-content .repair-target {background:var(--side); color:var(--ink); font-weight:650; border-radius:9px}
+.repair-controls {display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap}
+.repair-controls a {color:var(--grape)}
+.repair-takes {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr)); gap:12px}
+.repair-takes section {padding:14px; border-radius:12px; background:var(--soft); display:grid; gap:8px; min-width:0}
+.repair-takes section p {font-size:12px}
+.repair-takes audio {width:100%; min-width:0}
+@media (max-width:540px) {
+  .repair-content {padding:0 12px 12px}
+  .repair-controls > * {width:100%}
+  .repair-controls select {margin-left:8px}
+}

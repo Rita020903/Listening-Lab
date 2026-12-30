@@ -1,0 +1,1062 @@
+[
+  {
+    "id": "H01",
+    "edition": "Harbor 7",
+    "raw": "Unit 1 | At the library\n[Warm-up]\nMia: Do you like books?\n[Listening]\nListen and write the time.\nMia: Where shall we meet after class?\nLeo：Let's meet at the library.\nMia: Does four o'clock work for you?\n[Questions]\nWhen will they meet?",
+    "gold": [
+      [
+        "Mia",
+        "Where shall we meet after class?"
+      ],
+      [
+        "Leo",
+        "Let's meet at the library."
+      ],
+      [
+        "Mia",
+        "Does four o'clock work for you?"
+      ]
+    ],
+    "draft": [
+      [
+        "Mia",
+        "Where shall we meet after class?"
+      ],
+      [
+        "Leo",
+        "Let's meet at the library."
+      ],
+      [
+        "Mia",
+        "Does four o'clock work for you?"
+      ]
+    ],
+    "review": false,
+    "issues": []
+  },
+  {
+    "id": "M01",
+    "edition": "Meadow 7",
+    "raw": "Lesson 1 — At the library\nAudio script\nTrack 3.1\nSpeaker | Text\nJo | Can I borrow this guide to garden birds?\nPat | Please bring it back by next Friday.\nJo | May I take the field map too?\nPat | It needs to stay in the library.\nComprehension\nWhich item can Jo take home?\nAnswer key: The bird guide.",
+    "gold": [
+      [
+        "Jo",
+        "Can I borrow this guide to garden birds?"
+      ],
+      [
+        "Pat",
+        "Please bring it back by next Friday."
+      ],
+      [
+        "Jo",
+        "May I take the field map too?"
+      ],
+      [
+        "Pat",
+        "It needs to stay in the library."
+      ]
+    ],
+    "draft": [
+      [
+        "Jo",
+        "Can I borrow this guide to garden birds?"
+      ],
+      [
+        "Pat",
+        "Please bring it back by next Friday."
+      ],
+      [
+        "Jo",
+        "May I take the field map too?"
+      ],
+      [
+        "Pat",
+        "It needs to stay in the library."
+      ]
+    ],
+    "review": false,
+    "issues": []
+  },
+  {
+    "id": "O01",
+    "edition": "Orbit 8",
+    "raw": "## Module 1: At the library\n【听力原文】\n提示：记录书架颜色。\nRae — Can you see the blue shelf?\nEli — It is behind the green desk.\nRae — That is where the comics are.\n【问题】\nEli — What colour is the desk?",
+    "gold": [
+      [
+        "Rae",
+        "Can you see the blue shelf?"
+      ],
+      [
+        "Eli",
+        "It is behind the green desk."
+      ],
+      [
+        "Rae",
+        "That is where the comics are."
+      ]
+    ],
+    "draft": [
+      [
+        "Rae",
+        "Can you see the blue shelf?"
+      ],
+      [
+        "Eli",
+        "It is behind the green desk."
+      ],
+      [
+        "Rae",
+        "That is where the comics are."
+      ]
+    ],
+    "review": false,
+    "issues": []
+  },
+  {
+    "id": "H02",
+    "edition": "Harbor 7",
+    "raw": "Unit 2 | Bird walk\n[Monologue]\nDirections: Listen and circle the animal.\nWe are near the oak tree.\nListen to the birds.\nTheir calls tell us spring is here.\n[Questions]\nWhat can you hear?",
+    "gold": [
+      [
+        "Narrator",
+        "We are near the oak tree."
+      ],
+      [
+        "Narrator",
+        "Listen to the birds."
+      ],
+      [
+        "Narrator",
+        "Their calls tell us spring is here."
+      ]
+    ],
+    "draft": [
+      [
+        "Narrator",
+        "We are near the oak tree."
+      ],
+      [
+        "Narrator",
+        "Their calls tell us spring is here."
+      ]
+    ],
+    "review": true,
+    "issues": [
+      "第 5 行可能是独白或课堂指令，请在校对时决定是否朗读。"
+    ]
+  },
+  {
+    "id": "M02",
+    "edition": "Meadow 7",
+    "raw": "Lesson 2 — Signal box\nMonologue\nListen and tick one picture.\nWe are waiting at the crossing.\nListen for the bell.\nIt means the gate will close.\nComprehension\nWhich picture shows a crossing?",
+    "gold": [
+      [
+        "Narrator",
+        "We are waiting at the crossing."
+      ],
+      [
+        "Narrator",
+        "Listen for the bell."
+      ],
+      [
+        "Narrator",
+        "It means the gate will close."
+      ]
+    ],
+    "draft": [
+      [
+        "Narrator",
+        "We are waiting at the crossing."
+      ],
+      [
+        "Narrator",
+        "It means the gate will close."
+      ]
+    ],
+    "review": true,
+    "issues": [
+      "第 3 行可能是独白或课堂指令，请在校对时决定是否朗读。",
+      "第 5 行可能是独白或课堂指令，请在校对时决定是否朗读。"
+    ]
+  },
+  {
+    "id": "O02",
+    "edition": "Orbit 8",
+    "raw": "## Module 2: Sound check\n【独白】\nInstructions: Listen twice and choose an answer.\nThe old bridge makes a strange noise.\nListen again.\nThat creak comes from the wooden boards.\n【问题】\nDoes the bridge sound new?",
+    "gold": [
+      [
+        "Narrator",
+        "The old bridge makes a strange noise."
+      ],
+      [
+        "Narrator",
+        "Listen again."
+      ],
+      [
+        "Narrator",
+        "That creak comes from the wooden boards."
+      ]
+    ],
+    "draft": [
+      [
+        "Narrator",
+        "The old bridge makes a strange noise."
+      ],
+      [
+        "Narrator",
+        "That creak comes from the wooden boards."
+      ]
+    ],
+    "review": true,
+    "issues": [
+      "第 5 行可能是独白或课堂指令，请在校对时决定是否朗读。"
+    ]
+  },
+  {
+    "id": "H03",
+    "edition": "Harbor 7",
+    "raw": "Unit 3 | Roll call\n[Listening]\nLeo: Ready?\nMia: Ready!\nLeo: Ready?\nMia: Wait for me.\n[Questions]\nMia: Who is ready?",
+    "gold": [
+      [
+        "Leo",
+        "Ready?"
+      ],
+      [
+        "Mia",
+        "Ready!"
+      ],
+      [
+        "Leo",
+        "Ready?"
+      ],
+      [
+        "Mia",
+        "Wait for me."
+      ]
+    ],
+    "draft": [
+      [
+        "Leo",
+        "Ready?"
+      ],
+      [
+        "Mia",
+        "Ready!"
+      ],
+      [
+        "Leo",
+        "Ready?"
+      ],
+      [
+        "Mia",
+        "Wait for me."
+      ]
+    ],
+    "review": false,
+    "issues": []
+  },
+  {
+    "id": "M03",
+    "edition": "Meadow 7",
+    "raw": "Lesson 3 — The echo\nAudio script\nSpeaker | Text\nJo | Is anyone there?\nPat | Is anyone there?\nPat | Is anyone there?\nJo | That's my echo!\nComprehension\nHow many voices do you hear?",
+    "gold": [
+      [
+        "Jo",
+        "Is anyone there?"
+      ],
+      [
+        "Pat",
+        "Is anyone there?"
+      ],
+      [
+        "Pat",
+        "Is anyone there?"
+      ],
+      [
+        "Jo",
+        "That's my echo!"
+      ]
+    ],
+    "draft": [
+      [
+        "Jo",
+        "Is anyone there?"
+      ],
+      [
+        "Pat",
+        "Is anyone there?"
+      ],
+      [
+        "Pat",
+        "Is anyone there?"
+      ],
+      [
+        "Jo",
+        "That's my echo!"
+      ]
+    ],
+    "review": false,
+    "issues": []
+  },
+  {
+    "id": "O03",
+    "edition": "Orbit 8",
+    "raw": "## Module 3: The rehearsal\n【听力原文】\nTeacher notes: Play the exchange twice.\nFinn — Your turn.\nNora — Your turn.\nFinn — Your turn.\n【问题】\nAnswer: Three turns.",
+    "gold": [
+      [
+        "Finn",
+        "Your turn."
+      ],
+      [
+        "Nora",
+        "Your turn."
+      ],
+      [
+        "Finn",
+        "Your turn."
+      ]
+    ],
+    "draft": [
+      [
+        "Finn",
+        "Your turn."
+      ],
+      [
+        "Nora",
+        "Your turn."
+      ],
+      [
+        "Finn",
+        "Your turn."
+      ]
+    ],
+    "review": false,
+    "issues": []
+  },
+  {
+    "id": "H04",
+    "edition": "Harbor 7",
+    "raw": "Unit 4 | The gate\n[Listening]\nSam: Kay, do you have the key?\nLee: Sam, it is in my bag.\nLee: Kay will open the gate.\nKay: Thank you, Lee.\n[Questions]\nWho has the key?",
+    "gold": [
+      [
+        "Sam",
+        "Kay, do you have the key?"
+      ],
+      [
+        "Lee",
+        "Sam, it is in my bag."
+      ],
+      [
+        "Lee",
+        "Kay will open the gate."
+      ],
+      [
+        "Kay",
+        "Thank you, Lee."
+      ]
+    ],
+    "draft": [
+      [
+        "Sam",
+        "Kay, do you have the key?"
+      ],
+      [
+        "Lee",
+        "Sam, it is in my bag."
+      ],
+      [
+        "Lee",
+        "Kay will open the gate."
+      ],
+      [
+        "Kay",
+        "Thank you, Lee."
+      ]
+    ],
+    "review": false,
+    "issues": []
+  },
+  {
+    "id": "M04",
+    "edition": "Meadow 7",
+    "raw": "Lesson 4 — The class garden\nAudio script\nSpeaker | Text\nLina | Kim, can you find the cans?\nBen | I can help Lina with the pots.\nKim | Ben, look beside the gate.\nLina | Let's start with the tomatoes.\nComprehension\nBen | Where are the cans?",
+    "gold": [
+      [
+        "Lina",
+        "Kim, can you find the cans?"
+      ],
+      [
+        "Ben",
+        "I can help Lina with the pots."
+      ],
+      [
+        "Kim",
+        "Ben, look beside the gate."
+      ],
+      [
+        "Lina",
+        "Let's start with the tomatoes."
+      ]
+    ],
+    "draft": [
+      [
+        "Lina",
+        "Kim, can you find the cans?"
+      ],
+      [
+        "Ben",
+        "I can help Lina with the pots."
+      ],
+      [
+        "Kim",
+        "Ben, look beside the gate."
+      ],
+      [
+        "Lina",
+        "Let's start with the tomatoes."
+      ]
+    ],
+    "review": false,
+    "issues": []
+  },
+  {
+    "id": "O04",
+    "edition": "Orbit 8",
+    "raw": "## Module 4: On the island\n【听力原文】\nFinn — I thought Rae had the map.\nRae — Eli, it is in your pocket.\nEli — Let me look.\nEli — You were right, Rae!\n【问题】\nWho found the map?",
+    "gold": [
+      [
+        "Finn",
+        "I thought Rae had the map."
+      ],
+      [
+        "Rae",
+        "Eli, it is in your pocket."
+      ],
+      [
+        "Eli",
+        "Let me look."
+      ],
+      [
+        "Eli",
+        "You were right, Rae!"
+      ]
+    ],
+    "draft": [
+      [
+        "Finn",
+        "I thought Rae had the map."
+      ],
+      [
+        "Rae",
+        "Eli, it is in your pocket."
+      ],
+      [
+        "Eli",
+        "Let me look."
+      ],
+      [
+        "Eli",
+        "You were right, Rae!"
+      ]
+    ],
+    "review": false,
+    "issues": []
+  },
+  {
+    "id": "H05",
+    "edition": "Harbor 7",
+    "raw": "Unit 5 | The long walk\n[Listening]\nNarrator: Mia and Leo stop at a bench.\nMia: Leo, we can rest here.\nLeo: I would like that.\nNarrator: Mia puts down the bags.\n[Questions]\nWhere do they stop?",
+    "gold": [
+      [
+        "Narrator",
+        "Mia and Leo stop at a bench."
+      ],
+      [
+        "Mia",
+        "Leo, we can rest here."
+      ],
+      [
+        "Leo",
+        "I would like that."
+      ],
+      [
+        "Narrator",
+        "Mia puts down the bags."
+      ]
+    ],
+    "draft": [
+      [
+        "Narrator",
+        "Mia and Leo stop at a bench."
+      ],
+      [
+        "Mia",
+        "Leo, we can rest here."
+      ],
+      [
+        "Leo",
+        "I would like that."
+      ],
+      [
+        "Narrator",
+        "Mia puts down the bags."
+      ]
+    ],
+    "review": false,
+    "issues": []
+  },
+  {
+    "id": "M05",
+    "edition": "Meadow 7",
+    "raw": "Lesson 5 — The curtain\nAudio script\nNarrator | Jo steps onto the stage.\nPat | Jo, can you see the audience?\nJo | Only the front row.\nNarrator | Pat raises the curtain.\nComprehension\nNarrator | Who raises the curtain?",
+    "gold": [
+      [
+        "Narrator",
+        "Jo steps onto the stage."
+      ],
+      [
+        "Pat",
+        "Jo, can you see the audience?"
+      ],
+      [
+        "Jo",
+        "Only the front row."
+      ],
+      [
+        "Narrator",
+        "Pat raises the curtain."
+      ]
+    ],
+    "draft": [
+      [
+        "Narrator",
+        "Jo steps onto the stage."
+      ],
+      [
+        "Pat",
+        "Jo, can you see the audience?"
+      ],
+      [
+        "Jo",
+        "Only the front row."
+      ],
+      [
+        "Narrator",
+        "Pat raises the curtain."
+      ]
+    ],
+    "review": false,
+    "issues": []
+  },
+  {
+    "id": "O05",
+    "edition": "Orbit 8",
+    "raw": "## Module 5: The last ferry\n【听力原文】\nNarrator — A bell rings as two friends reach the ticket office.\nNora — Is that the last boat?\nFinn — No. Our ferry is still here.\nNarrator — Ten minutes later, they wave from the deck.\n【答案】\nThe tour boat left first.",
+    "gold": [
+      [
+        "Narrator",
+        "A bell rings as two friends reach the ticket office."
+      ],
+      [
+        "Nora",
+        "Is that the last boat?"
+      ],
+      [
+        "Finn",
+        "No. Our ferry is still here."
+      ],
+      [
+        "Narrator",
+        "Ten minutes later, they wave from the deck."
+      ]
+    ],
+    "draft": [
+      [
+        "Narrator",
+        "A bell rings as two friends reach the ticket office."
+      ],
+      [
+        "Nora",
+        "Is that the last boat?"
+      ],
+      [
+        "Finn",
+        "No. Our ferry is still here."
+      ],
+      [
+        "Narrator",
+        "Ten minutes later, they wave from the deck."
+      ]
+    ],
+    "review": false,
+    "issues": []
+  },
+  {
+    "id": "H06",
+    "edition": "Harbor 7",
+    "raw": "Unit 6 | Next stop\n[Listening]\nSam: We should get off soon.\n    The next stop is the museum.\nKay: I'll ring the bell.\n[Questions]\nWhere are they going?",
+    "gold": [
+      [
+        "Sam",
+        "We should get off soon."
+      ],
+      [
+        "Sam",
+        "The next stop is the museum."
+      ],
+      [
+        "Kay",
+        "I'll ring the bell."
+      ]
+    ],
+    "draft": [
+      [
+        "Sam",
+        "We should get off soon."
+      ],
+      [
+        "Kay",
+        "I'll ring the bell."
+      ]
+    ],
+    "review": true,
+    "issues": [
+      "第 4 行缺少角色或分隔符，请核对原文并补录。"
+    ]
+  },
+  {
+    "id": "M06",
+    "edition": "Meadow 7",
+    "raw": "Lesson 6 — Packed lunch\nAudio script\nSpeaker | Text\nPat | Did you bring lunch?\nJo | I packed two sandwiches.\n    | One is for you.\nComprehension\nHow many sandwiches did Jo pack?",
+    "gold": [
+      [
+        "Pat",
+        "Did you bring lunch?"
+      ],
+      [
+        "Jo",
+        "I packed two sandwiches."
+      ],
+      [
+        "Jo",
+        "One is for you."
+      ]
+    ],
+    "draft": [
+      [
+        "Pat",
+        "Did you bring lunch?"
+      ],
+      [
+        "Jo",
+        "I packed two sandwiches."
+      ]
+    ],
+    "review": true,
+    "issues": [
+      "第 6 行缺少角色或分隔符，请核对原文并补录。"
+    ]
+  },
+  {
+    "id": "O06",
+    "edition": "Orbit 8",
+    "raw": "## Module 6: Weather report\n【听力原文】\nNora — The rain has stopped.\n    We can walk to the pier.\nFinn — I will bring a coat.\n    It is still cold outside.\n【问题】\nIs it warm?",
+    "gold": [
+      [
+        "Nora",
+        "The rain has stopped."
+      ],
+      [
+        "Nora",
+        "We can walk to the pier."
+      ],
+      [
+        "Finn",
+        "I will bring a coat."
+      ],
+      [
+        "Finn",
+        "It is still cold outside."
+      ]
+    ],
+    "draft": [
+      [
+        "Nora",
+        "The rain has stopped."
+      ],
+      [
+        "Finn",
+        "I will bring a coat."
+      ]
+    ],
+    "review": true,
+    "issues": [
+      "第 4 行缺少角色或分隔符，请核对原文并补录。",
+      "第 6 行缺少角色或分隔符，请核对原文并补录。"
+    ]
+  },
+  {
+    "id": "H07",
+    "edition": "Harbor 7",
+    "raw": "Unit 7 | Platform number\n[Listening]\nA. Lee: The train leaves at 6:30.\nB. Lin: Which platform?\nA. Lee: Platform six.\n[Questions]\nA. Platform seven.\nB. Platform six.",
+    "gold": [
+      [
+        "A. Lee",
+        "The train leaves at 6:30."
+      ],
+      [
+        "B. Lin",
+        "Which platform?"
+      ],
+      [
+        "A. Lee",
+        "Platform six."
+      ]
+    ],
+    "draft": [
+      [
+        "A. Lee",
+        "The train leaves at 6:30."
+      ],
+      [
+        "B. Lin",
+        "Which platform?"
+      ],
+      [
+        "A. Lee",
+        "Platform six."
+      ]
+    ],
+    "review": false,
+    "issues": []
+  },
+  {
+    "id": "M07",
+    "edition": "Meadow 7",
+    "raw": "Lesson 7 — Visit time\nAudio script\nSpeaker | Text\nA. Young | The tour ends at noon.\nB. Young | We can eat at 12:15.\nA. Young | That sounds good.\nComprehension\nA. At noon.\nB. After lunch.",
+    "gold": [
+      [
+        "A. Young",
+        "The tour ends at noon."
+      ],
+      [
+        "B. Young",
+        "We can eat at 12:15."
+      ],
+      [
+        "A. Young",
+        "That sounds good."
+      ]
+    ],
+    "draft": [
+      [
+        "A. Young",
+        "The tour ends at noon."
+      ],
+      [
+        "B. Young",
+        "We can eat at 12:15."
+      ],
+      [
+        "A. Young",
+        "That sounds good."
+      ]
+    ],
+    "review": false,
+    "issues": []
+  },
+  {
+    "id": "O07",
+    "edition": "Orbit 8",
+    "raw": "## Module 7: The blue team\n【听力原文】\nD. May — Our race starts at ten.\nC. May — Can we meet at 9:45?\nD. May — Meet me by the blue flag.\n【问题】\nC. The blue flag.\nD. The red flag.",
+    "gold": [
+      [
+        "D. May",
+        "Our race starts at ten."
+      ],
+      [
+        "C. May",
+        "Can we meet at 9:45?"
+      ],
+      [
+        "D. May",
+        "Meet me by the blue flag."
+      ]
+    ],
+    "draft": [
+      [
+        "D. May",
+        "Our race starts at ten."
+      ],
+      [
+        "C. May",
+        "Can we meet at 9:45?"
+      ],
+      [
+        "D. May",
+        "Meet me by the blue flag."
+      ]
+    ],
+    "review": false,
+    "issues": []
+  },
+  {
+    "id": "H08",
+    "edition": "Harbor 7",
+    "raw": "Unit 8 | No transcript\n[Listening]\nTrack 17\nListen and choose a picture.\n[Questions]\nMia: Which picture is correct?\nLeo: The second one.",
+    "gold": [],
+    "draft": [],
+    "review": true,
+    "issues": [
+      "听力正文为空，请补录台词。"
+    ]
+  },
+  {
+    "id": "M08",
+    "edition": "Meadow 7",
+    "raw": "Lesson 8 — No transcript\nAudio script\nSpeaker | Text\nTrack 9.2\nComprehension\nJo | Where is the ticket?\nPat | It is in the box.",
+    "gold": [],
+    "draft": [],
+    "review": true,
+    "issues": [
+      "听力正文为空，请补录台词。"
+    ]
+  },
+  {
+    "id": "O08",
+    "edition": "Orbit 8",
+    "raw": "## Module 8: The missing notebook\n【听力原文】\nTrack 02\n【问题】\nWhere was the notebook found?\n【答案】\nOn the desk.",
+    "gold": [],
+    "draft": [],
+    "review": true,
+    "issues": [
+      "听力正文为空，请补录台词。"
+    ]
+  },
+  {
+    "id": "C01",
+    "edition": "Boundary",
+    "raw": "Unit 1 | A short walk\n[Monologue]\nRemember: bring your coat.",
+    "gold": [
+      [
+        "Narrator",
+        "Remember: bring your coat."
+      ]
+    ],
+    "draft": [
+      [
+        "Remember",
+        "bring your coat."
+      ]
+    ],
+    "review": false,
+    "issues": []
+  },
+  {
+    "id": "C02",
+    "edition": "Boundary",
+    "raw": "Unit 1 | A short walk\nMonologue\nThe rule is simple: stay together.",
+    "gold": [
+      [
+        "Narrator",
+        "The rule is simple: stay together."
+      ]
+    ],
+    "draft": [
+      [
+        "The rule is simple",
+        "stay together."
+      ]
+    ],
+    "review": false,
+    "issues": []
+  },
+  {
+    "id": "C03",
+    "edition": "Boundary",
+    "raw": "Unit 1 | A short walk\n【独白】\nBring two things： water and a map.",
+    "gold": [
+      [
+        "Narrator",
+        "Bring two things: water and a map."
+      ]
+    ],
+    "draft": [
+      [
+        "Bring two things",
+        "water and a map."
+      ]
+    ],
+    "review": false,
+    "issues": []
+  },
+  {
+    "id": "C04",
+    "edition": "Boundary",
+    "raw": "Unit 1 | A short walk\n[Monologue]\nWe waited — for a very long time.",
+    "gold": [
+      [
+        "Narrator",
+        "We waited — for a very long time."
+      ]
+    ],
+    "draft": [
+      [
+        "We waited",
+        "for a very long time."
+      ]
+    ],
+    "review": false,
+    "issues": []
+  },
+  {
+    "id": "C05",
+    "edition": "Boundary",
+    "raw": "Unit 1 | A short walk\nMonologue\nMeet us at 4:30.",
+    "gold": [
+      [
+        "Narrator",
+        "Meet us at 4:30."
+      ]
+    ],
+    "draft": [
+      [
+        "Narrator",
+        "Meet us at 4:30."
+      ]
+    ],
+    "review": false,
+    "issues": []
+  },
+  {
+    "id": "C06",
+    "edition": "Boundary",
+    "raw": "Unit 1 | A short walk\n[Monologue]\nNarrator: Listen to the wind.",
+    "gold": [
+      [
+        "Narrator",
+        "Listen to the wind."
+      ]
+    ],
+    "draft": [
+      [
+        "Narrator",
+        "Listen to the wind."
+      ]
+    ],
+    "review": false,
+    "issues": []
+  },
+  {
+    "id": "C07",
+    "edition": "Boundary",
+    "raw": "Unit 1 | A short walk\n【独白】\nVoice-over — First: find your seat.",
+    "gold": [
+      [
+        "Voice-over",
+        "First: find your seat."
+      ]
+    ],
+    "draft": [
+      [
+        "Voice-over",
+        "First: find your seat."
+      ]
+    ],
+    "review": false,
+    "issues": []
+  },
+  {
+    "id": "C08",
+    "edition": "Boundary",
+    "raw": "Unit 1 | A short walk\n[Listening]\nMia: Leo, we can rest here.",
+    "gold": [
+      [
+        "Mia",
+        "Leo, we can rest here."
+      ]
+    ],
+    "draft": [
+      [
+        "Mia",
+        "Leo, we can rest here."
+      ]
+    ],
+    "review": false,
+    "issues": []
+  },
+  {
+    "id": "C09",
+    "edition": "Boundary",
+    "raw": "Unit 1 | A short walk\nAudio script\nGuide | Stop at the red sign.",
+    "gold": [
+      [
+        "Guide",
+        "Stop at the red sign."
+      ]
+    ],
+    "draft": [
+      [
+        "Guide",
+        "Stop at the red sign."
+      ]
+    ],
+    "review": false,
+    "issues": []
+  },
+  {
+    "id": "C10",
+    "edition": "Boundary",
+    "raw": "Unit 1 | A short walk\n[Monologue]\nFood: apples and pears.",
+    "gold": [
+      [
+        "Narrator",
+        "Food: apples and pears."
+      ]
+    ],
+    "draft": [
+      [
+        "Food",
+        "apples and pears."
+      ]
+    ],
+    "review": false,
+    "issues": []
+  },
+  {
+    "id": "C11",
+    "edition": "Boundary",
+    "raw": "Unit 1 | A short walk\nMonologue\nMia: We meet at dawn.",
+    "gold": [
+      [
+        "Mia",
+        "We meet at dawn."
+      ]
+    ],
+    "draft": [
+      [
+        "Mia",
+        "We meet at dawn."
+      ]
+    ],
+    "review": false,
+    "issues": []
+  },
+  {
+    "id": "C12",
+    "edition": "Boundary",
+    "raw": "Unit 1 | A short walk\n【独白】\nListen for the bell.",
+    "gold": [
+      [
+        "Narrator",
+        "Listen for the bell."
+      ]
+    ],
+    "draft": [],
+    "review": true,
+    "issues": [
+      "第 3 行可能是独白或课堂指令，请在校对时决定是否朗读。",
+      "听力正文为空，请补录台词。"
+    ]
+  }
+]

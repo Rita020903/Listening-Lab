@@ -113,6 +113,7 @@ function show(id) {
     <div class="title"><h2>${issues[current.category]}</h2>
       <small aria-live="polite">${esc(id)} · ${notes.join(" · ") || t("Exact plan","计划一致")}</small>
     </div>
+    ${id === "H05" ? `<a class="fix" href="../?lang=${lang}&amp;case=H05">${t("Fix L04 in the studio and compare both takes →", "到工作台改正 L04 并试听前后两版 →")}</a>` : ""}
     <table>
       <thead><tr><th>ID</th><th>${t("Original page","教材原文")}</th>${fields.map(v => `<th>${v}</th>`).join("")}</tr></thead>
       <tbody>${current.lines.map(lineHTML).join("")}</tbody>

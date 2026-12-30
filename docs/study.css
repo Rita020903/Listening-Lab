@@ -120,3 +120,6 @@ pre {white-space: pre-wrap; background: #f8f6fb; padding: 12px; border-radius: 8
   td:nth-child(n+3)::before {content: attr(data-label) " "; color: var(--dim); font-weight: normal}
   .quiet td:nth-child(n+3) {display: none}
 }
+
+.fix {display:inline-block; margin:8px 0 12px; padding:10px 14px; border-radius:10px; color:#fff; background:var(--grape); text-decoration:none}
+.fix:hover {background:#341569}

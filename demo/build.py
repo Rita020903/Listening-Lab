@@ -34,6 +34,7 @@ def build(out):
     marker = f'<script defer src="./{PKG}/static/language.js"></script>'
     assert marker in page and '<div class="language-switch">' in page
     page = page.replace(marker, marker + "\n" + script, 1)
+    page = page.replace("</head>", '<script defer src="./demo/repair.js"></script>\n  </head>', 1)
     splash = f'''<div id="demo-loading" role="status" aria-live="polite" translate="no">
   <strong>{APP}</strong>
   <p id="demo-message">Opening the demo…</p>
@@ -56,7 +57,8 @@ def build(out):
     page = re.sub(r'((?:src|href)="\./[^"]+\.(?:js|css|svg))"', r'\1?v=' + stamp + '"', page)
     if out != ROOT:
         study = [ROOT / "docs" / name for name in (
-            "study.html", "study.js", "study.css", "qwen-local.json", "audio-local.json", "model-evaluation.md"
+            "study.html", "study.js", "study.css", "qwen-local.json", "audio-local.json", "model-evaluation.md",
+            "product-evaluation.md", "product-before.json", "product-after.json"
         )]
         for path in sources + scripts + assets + study:
             target = out / path.relative_to(ROOT)
