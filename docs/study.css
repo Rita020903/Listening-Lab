@@ -1,0 +1,122 @@
+:root {
+  --ink: #291745;
+  --dim: #65596e;
+  --line: #e6dfd8;
+  --grape: #462389;
+  --soft: #f0eaff;
+  --rounded: "Arial Rounded MT Bold", "Trebuchet MS", "PingFang SC", sans-serif;
+  font: 14px/1.5 -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  background: #fffbf2;
+}
+* {box-sizing: border-box}
+body, h1, h2, p, pre {margin: 0}
+main, nav {width: min(1150px, 94%); margin: auto}
+main {padding: 28px 0 60px}
+header {border-bottom: 1px solid var(--line); background: white}
+nav, #brand, #filters, #results, #pager, .title, .band, .notes {
+  display: flex; align-items: center; gap: 8px;
+}
+nav {gap: 22px; height: 62px}
+a {color: var(--grape); font-weight: 600; text-underline-offset: 4px}
+nav a {text-decoration: none}
+a:hover {text-decoration: underline}
+#brand {font: bold 19px var(--rounded); margin-right: auto; color: var(--ink)}
+#lang {background: var(--soft); border-radius: 8px; padding: 6px 12px}
+button, select {
+  font: inherit; font-size: 13px; color: var(--ink); background: white;
+  border: 1px solid #dcd3e2; padding: 8px 12px; border-radius: 9px;
+  min-height: 38px; min-width: 0;
+}
+button:enabled, select, summary {cursor: pointer}
+button:hover:enabled, select:hover {border-color: var(--grape)}
+button:disabled {opacity: .56}
+:focus-visible {outline: 3px solid #8461cc; outline-offset: 2px}
+h1 {font: bold clamp(24px, 3.6vw, 35px)/1.2 var(--rounded); margin-bottom: 8px; text-wrap: balance}
+h2 {font: bold 18px var(--rounded)}
+p, small, #index {color: var(--dim)}
+small, #index, th, #voices, #status, .hint {font-size: 12px}
+.stats {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  margin: 18px 0 15px; padding: 16px 0; border-radius: 16px; background: var(--grape); color: #fff;
+}
+.stats div {padding: 0 9%; border-left: 1px solid #ffffff44; font-size: 13px}
+.stats div:first-child {border-left: none}
+.stats strong {display: block; color: #ffda8f; font: bold 24px/1.35 var(--rounded)}
+#filters, #results, .notes {flex-wrap: wrap}
+#legend {margin-bottom: 8px}
+#filters {justify-content: space-between; margin-bottom: 12px}
+#results button[aria-pressed=true] {color: white; background: var(--grape); border-color: var(--grape)}
+#pager {padding: 12px 14px; background: #fff0c2; border-radius: 15px 15px 0 0; border: 1px solid var(--line)}
+#lesson {flex: 1; font-size: 15px; font-weight: 600}
+#pager button {font-size: 19px; padding: 2px 11px; color: var(--grape)}
+#index {margin: 0 4px}
+.layout {
+  background: white; display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(318px, 1fr);
+  border: 1px solid var(--line); border-top: 0; border-radius: 0 0 16px 16px;
+}
+article, aside {min-width: 0; padding: 20px; overflow-wrap: anywhere}
+aside {border-left: 1px solid var(--line)}
+table {width: 100%; border-collapse: collapse; margin: 12px 0}
+th, td {padding: 9px 5px; border-bottom: 1px solid var(--line); text-align: left}
+th {color: var(--dim); font-weight: 500}
+td {font-size: 13px}
+td:first-child {font-size: 11px; color: var(--dim); width: 38px; font-family: monospace}
+td:nth-child(2) {white-space: pre-wrap}
+td:nth-child(n+3) {white-space: nowrap; font-size: 12px; padding-inline: 8px}
+.quiet {color: var(--dim); background: #faf9f7}
+td.bad {background: #ffede2; color: #9e330e; font-weight: bold}
+tr.speaking {outline: 2px solid #9061d1; outline-offset: -2px}
+details {margin-top: 16px; border-top: 1px solid var(--line); padding-top: 14px}
+summary {font-weight: 600; color: var(--grape)}
+pre {white-space: pre-wrap; background: #f8f6fb; padding: 12px; border-radius: 8px; margin: 6px 0 12px}
+#raw {margin-top: 12px; font-size: 13px}
+.title {justify-content: space-between; flex-wrap: wrap}
+.tape {margin: 14px 0; background: #f9f7fc; border-radius: 12px; padding: 14px}
+.tape button {font-weight: 600; border-color: var(--grape); color: var(--grape)}
+.tape button[aria-pressed=true] {color: white; background: var(--grape)}
+.tape p, #status {margin-top: 6px; font-size: 13px}
+.observation {margin-bottom: 8px; color: var(--ink); font-weight: 600}
+.hint + .hint, #voices {margin-top: 7px}
+.band {gap: 3px; margin: 9px 0; flex-wrap: wrap}
+.band span {
+  flex: auto; padding: 6px; background: var(--soft); text-align: center;
+  font-size: 12px; color: var(--ink); border-radius: 6px;
+}
+.band [data-color="1"] {background: #ffe1a4}
+.band [data-color="2"] {background: #bfebe2}
+.band [data-color="3"] {background: #ffdadf}
+.band .speaking {box-shadow: inset 0 0 0 2px var(--grape)}
+.notes {margin-top: 16px; font-size: 13px}
+@media (max-width: 880px) {
+  .layout {grid-template-columns: 1fr}
+  aside {border: 0; border-top: 1px solid var(--line)}
+  #tapes {display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 0 12px}
+  #tapes > :not(.tape) {grid-column: 1 / -1}
+}
+@media (max-width: 640px) {
+  main {padding-top: 20px}
+  #brand {font-size: 15px; gap: 6px}
+  nav {gap: 11px; font-size: 12px; height: 54px}
+  #lang {padding: 6px 8px}
+  .stats {grid-template-columns: 1fr 1fr; gap: 12px 0; margin: 14px 0 18px}
+  .stats div {padding: 0 12px; font-size: 12px}
+  .stats div:nth-child(3) {border-left: none}
+  .stats strong {font-size: 21px}
+  #results, #pager {gap: 6px}
+  #results button {padding: 5px 9px}
+  #pager {padding: 9px; flex-wrap: wrap}
+  #lesson {flex-basis: 100%; font-size: 14px}
+  #index {margin-right: auto}
+  article, aside {padding: 14px}
+  #tapes {display: block}
+  thead {position: absolute; clip-path: inset(100%); width: 1px; overflow: hidden}
+  tbody, table {display: block}
+  tr {display: flex; flex-wrap: wrap; align-items: baseline; border-bottom: 1px solid var(--line); padding: 6px}
+  td {display: block; border: none; padding: 3px 0}
+  td:nth-child(2) {width: calc(100% - 38px)}
+  td:nth-child(n+3) {font-size: 11px; padding-inline: 5px}
+  td:nth-child(n+3)::before {content: attr(data-label) " "; color: var(--dim); font-weight: normal}
+  .quiet td:nth-child(n+3) {display: none}
+}

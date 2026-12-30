@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Listening Lab · Qwen replay</title>
+  <link rel="icon" href="../listening/static/icon.svg">
+  <link rel="stylesheet" href="study.css">
+  <script defer src="study.js"></script>
+</head>
+<body>
+  <header>
+    <nav>
+      <a id="brand" href="../"><img src="../listening/static/icon.svg" alt="" width="33" height="33">Listening Lab</a>
+      <a id="demo" href="../">Studio</a>
+      <a id="report" href="https://github.com/Rita020903/Listening-Lab/blob/main/docs/model-evaluation.md">Report ↗</a>
+      <a id="lang" href="?lang=zh" lang="zh">中文</a>
+    </nav>
+  </header>
+  <main>
+    <div id="intro" role="status">Loading the recorded run…</div>
+    <section id="work" hidden>
+      <p class="hint" id="legend"></p>
+      <div id="filters">
+        <select id="edition"></select>
+        <div id="results" role="group"></div>
+      </div>
+      <div id="pager">
+        <select id="lesson"></select>
+        <span id="index"></span>
+        <button id="prev">←</button>
+        <button id="next">→</button>
+      </div>
+      <div class="layout">
+        <article>
+          <div id="page"></div>
+          <details>
+            <summary id="models"></summary>
+            <div id="raw"></div>
+          </details>
+        </article>
+        <aside>
+          <div id="tapes"></div>
+          <p id="voices"></p>
+          <p id="status" role="status"></p>
+        </aside>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

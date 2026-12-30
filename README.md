@@ -4,6 +4,10 @@
 
 Direct a textbook dialogue in your browser. Extract a script, cast the voices and listen to the conversation line by line. Export a full recording, individual speaker tracks and timed subtitles.
 
+**Why did Leo answer himself?** In a local Qwen2.5-1.5B test, Mia’s line went to Leo. All four turns were present, but the three voices became two. The recordings differed by just 11 ms. Across 24 simulated pages, Qwen selected 61 of 73 intended turns. I used the studio’s speech engine to render both sets of scripts. All 22 model recordings passed the file checks, yet just four matched every line and role.
+
+[Compare the two tracks](https://rita020903.github.io/Listening-Lab/docs/study.html?lang=en#H05) · [Find a missing exchange](https://rita020903.github.io/Listening-Lab/docs/study.html?lang=en&result=missed#O06) · [Study and reproduction](docs/model-evaluation.md)
+
 [![Five numbered lines on Mia and Leo’s tracks for At the library, with the script and voice controls below.](docs/screenshots/demo-en.jpg)](https://rita020903.github.io/Listening-Lab/?lang=en)
 
 **Try it with *At the library*.** Choose **Play all** to hear Mia and Leo in Harbor 7. Select a numbered clip to replay one line. Switch to **Meadow 7** to hear how the same title leads to a different conversation.

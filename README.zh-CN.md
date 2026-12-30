@@ -4,6 +4,10 @@
 
 把教材里的对话做成听力练习。提取台词后，给每个角色选声线、调语速，连播整段或单独试听某一句，再导出整课录音、角色分轨和字幕。
 
+**为什么 Leo 会自问自答？** 我在本机用 Qwen2.5-1.5B 测试了 24 页模拟教材。Mia 的台词被分给了 Leo，四句话都在，三条角色轨却少了一条，两版录音只差 11 毫秒。模型共选中 73 句应读台词中的 61 句。把模型稿交给工作台的语音引擎后，生成的 22 份录音都通过了文件检查，只有 4 份的台词和角色与参考稿完全一致。
+
+[对照两份录音计划](https://rita020903.github.io/Listening-Lab/docs/study.html?lang=zh#H05) · [找回整段漏读的对话](https://rita020903.github.io/Listening-Lab/docs/study.html?lang=zh&result=missed#O06) · [双语报告与复跑](docs/model-evaluation.md#中文)
+
 [![At the library 的五句台词依次排在 Mia 和 Leo 的轨道上，下方可以核对台词、调整声线和语速。](docs/screenshots/demo-zh-CN.jpg)](https://rita020903.github.io/Listening-Lab/?lang=zh)
 
 **两版教材都有一课叫 *At the library*，怎样确认录音对应哪一版？** 点「连播台词」听 Harbor 7 里的 Mia 和 Leo 对话，点轨道上的编号单听一句。再切到 Meadow 7，听听换了谁、说了什么。
